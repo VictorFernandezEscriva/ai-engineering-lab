@@ -259,6 +259,76 @@ class CurriculumExpansionTests(unittest.TestCase):
         self.assertIn("Incremental delivery", method)
 
 
+class AppliedMLCurriculumTests(unittest.TestCase):
+    def setUp(self):
+        self.catalog = load_catalog()  # validates all node, technology and capability references
+        self.nodes = {n["id"]: n for n in self.catalog["nodes"]}
+        self.techs = {t["id"]: t for t in self.catalog["technologies"]}
+
+    def test_technology_priorities_and_unique_ids(self):
+        expected = {
+            "random-forest": "hands-on", "xgboost": "hands-on",
+            "lightgbm": "compare", "catboost": "compare", "optuna": "compare",
+            "shap": "compare", "statsmodels": "compare", "apache-airflow": "hands-on",
+            "opensearch": "hands-on", "elasticsearch": "compare", "mlflow": "hands-on",
+            "tensorflow": "awareness",
+        }
+        self.assertEqual(len(self.techs), len(self.catalog["technologies"]))
+        for tid, tier in expected.items():
+            self.assertEqual(self.techs[tid]["tier"], tier, tid)
+        self.assertEqual(self.techs["pytorch"]["tier"], "hands-on")
+
+    def test_ml_supplements_do_not_reopen_core_or_gate_current_target(self):
+        supplements = {"xc.applied_ml", "xc.ml_validation", "xc.ml_ensembles",
+                       "xc.ml_forecasting", "xc.ml_anomaly"}
+        for nid in supplements:
+            node = self.nodes[nid]
+            self.assertEqual((node["area"], node["track"]), ("cross", "cross-cutting"))
+            self.assertTrue(node["planned"])
+            self.assertEqual(node["content_status"], "planned")
+            self.assertEqual(node["exercises"], [])
+            self.assertNotIn("content_path", node)
+        phase_one = next(a for a in self.catalog["areas"] if a["id"] == "ml")
+        self.assertFalse(phase_one["planned"])
+        self.assertTrue(all(not n["planned"] and n["exercises"]
+                            for n in self.catalog["nodes"] if n["area"] == "ml"))
+        ancestors = set()
+
+        def visit(nid):
+            for parent in self.nodes[nid]["prerequisites"]:
+                if parent not in ancestors:
+                    ancestors.add(parent)
+                    visit(parent)
+
+        visit("local.inference")
+        self.assertFalse(ancestors & supplements)
+        self.assertEqual(self.catalog["default_target"], "local.inference")
+        self.assertEqual(self.catalog["completed_through"]["node"], "llm.generation")
+        self.assertEqual(self.nodes["local.inference"]["prerequisites"], ["llm.generation"])
+        self.assertEqual([a["phase"] for a in self.catalog["areas"] if "path" in a],
+                         [f"Phase {i:02d}" for i in range(1, 18)])
+        self.assertEqual(len(self.catalog["exercises"]), 30)
+
+    def test_pipeline_search_and_lifecycle_use_existing_phases(self):
+        mappings = {
+            "apache-airflow": {"later.pipeline_orchestration", "later.ml_lifecycle"},
+            "opensearch": {"ret.lexical_sparse", "ret.vector_indexes", "rag.hybrid"},
+            "elasticsearch": {"ret.lexical_sparse", "ret.vector_indexes", "rag.hybrid"},
+            "mlflow": {"later.ml_lifecycle", "later.llmops"},
+        }
+        for tid, ids in mappings.items():
+            self.assertEqual(set(self.techs[tid]["nodes"]), ids)
+            self.assertTrue(all(self.nodes[nid]["planned"] and not self.nodes[nid]["exercises"]
+                                for nid in ids), tid)
+        self.assertEqual(self.nodes["later.pipeline_orchestration"]["area"], "backend")
+        self.assertEqual(self.nodes["later.ml_lifecycle"]["area"], "production")
+        capability = next(c for c in self.catalog["capabilities"] if c["id"] == "applied_model_selection")
+        self.assertIn("xc.ml_forecasting", capability["nodes"])
+        self.assertIn("xc.ml_anomaly", capability["nodes"])
+        engineer = next(r for r in self.catalog["roles"] if r["id"] == "ai_engineer")
+        self.assertIn("applied_model_selection", engineer["capabilities"])
+
+
 class AtlasTests(unittest.TestCase):
     """Knowledge-atlas architecture: one canonical content link per concept, a safe read-only viewer, phase graph."""
 

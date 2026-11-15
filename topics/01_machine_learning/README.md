@@ -70,6 +70,26 @@ The decision-tree experiment shows how a supervised model can learn explicit dec
 
 The overfitting experiment shows why training performance alone is not enough to evaluate a model. By comparing a depth-limited tree with an unrestricted tree, it demonstrates how additional model capacity can improve training accuracy while reducing performance on unseen data.
 
+## Planned Applied ML Extensions (Supplementary)
+
+**Phase 01 core experiments remain COMPLETE.** The following extensions are planned supplementary learning, outside the main ordered route. They neither reopen this phase nor replace the current target, Phase 05 — Local Model Inference. No new experiment is implemented and nothing here changes personal mastery.
+
+The Cockpit groups these as cross-cutting concepts linked back to this ML topic, using the existing track and node schema. They are not prerequisites added to the completed core or the current target.
+
+| Learning block | Planned concepts and bounded practical question |
+|---|---|
+| Problem, data and baselines | Classification, regression and predictive modeling; feature engineering; missing values, outliers, categorical variables, normalization/scaling, schema validation and data quality. Which simple baseline is adequate for the data and problem? |
+| Validation, tuning and model understanding | Train / validation / test strategy, cross-validation, data leakage, imbalanced datasets, metric selection, manual search, grid/random search, hyperparameter optimization and model comparison. Inspect feature importance, permutation importance, local/global explanations and interpretability without treating explanations as causal evidence. |
+| Ensembles and tabular modeling | Bagging, boosting, bias/variance trade-off, hyperparameters, feature importance and tabular-data performance. Compare a Random Forest and one boosting implementation with a simpler baseline; mastering every library is unnecessary. |
+| Forecasting and time series | Time ordering, lag features, rolling features, time-series train/test splits, walk-forward validation, forecasting metrics and baseline forecasting. Compare naive/seasonal baselines, scikit-learn with engineered lag features, tree boosting and optionally statsmodels; prevent future information from leaking into features or tuning. |
+| Anomaly detection and rare events | Supervised vs unsupervised anomaly detection, distance/statistical concepts, Isolation Forest with scikit-learn and precision/recall trade-offs for rare events. Autoencoder concepts come later. |
+
+Technology priorities: **Random Forest** and **XGBoost** (or one equivalent boosting implementation) are planned hands-on extensions. **LightGBM, CatBoost, Optuna, SHAP and statsmodels** are comparison options; Optuna comes after manual/grid/random search and cross-validation, SHAP after basic feature/permutation importance. None is a prerequisite for basic ML or a package to install now.
+
+The engineering decision is: **business problem → data characteristics → baseline → candidate approaches → evaluation metric → validation → compare → choose the simplest adequate solution**. Candidates include a linear/logistic model, tree, Random Forest, gradient boosting, neural network, LLM, RAG or agent. Generative AI is not the default solution.
+
+See [professional capabilities](../../docs/professional-capabilities.md#applied-ml-and-model-selection) for the capability mapping and [the roadmap supplement](../../ROADMAP.md#planned-applied-ml-extensions-supplementary) for placement. ZERO EXTRA COST: use local execution and free resources; implementations and additional dependencies wait until an experiment is reached.
+
 ## Intentionally not covered yet
 
 This section does not yet study:

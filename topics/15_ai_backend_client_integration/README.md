@@ -28,6 +28,9 @@ Agent systems combine API requests, background work, events, tools, human approv
 - Event-driven architecture, pub/sub, message brokers
 - Idempotency, circuit breakers, sagas / compensation concepts
 - Logging, metrics, structured errors; HTTP clients and streaming UI
+- Batch/data/ML pipeline orchestration: Python-defined DAGs, scheduled jobs, task dependencies, retries, backfills, task failure handling and monitoring
+
+**n8n vs Airflow:** n8n emphasizes connector-oriented workflow/integration automation; Apache Airflow emphasizes Python-defined batch/data/ML pipeline orchestration. Neither replaces the other. Learn the task/dependency and failure semantics before using either abstraction.
 
 ## Small future Lab experiments
 
@@ -36,12 +39,14 @@ Ideas only; no experiment directory or code exists yet. Larger experiments follo
 - Small inference service with streaming, cancellation, bounded concurrency, structured errors, logs and metrics
 - Background-job queue for a long-running task
 - Event-driven approval flow
+- Future small local Airflow DAG: extract → validate → transform → train/index → evaluate; inspect task dependencies, a retry, failure recovery and backfill behavior. Plan only: no DAG, package or running service is added now.
 
 Every applied experiment states its problem, baseline, success metric, what changed, evidence of improvement, remaining failure modes and the simplest architecture that works.
 
 ## Relevant technologies
 
 - **FastAPI, Pydantic, PostgreSQL** — hands-on
+- **Apache Airflow** — future hands-on, local batch/data/ML orchestration; linked again from [Phase 17](../17_production_ai_engineering/README.md) for lifecycle evidence
 - **Redis, RabbitMQ, Kafka** — compare / concepts; mastery of all brokers is not required
 - **Azure Service Bus, Event Grid** — enterprise mapping, conceptual
 

@@ -18,22 +18,31 @@ Technologies are tools that serve concepts. Nothing below is a prerequisite unti
 | Role | Technologies | Lab phase |
 |---|---|---|
 | **Numerical and ML libraries** | NumPy, scikit-learn, PyTorch | 01–04 |
+| **Applied tabular ML / ensembles** | Random Forest (scikit-learn), XGBoost, LightGBM, CatBoost | 01 planned supplements; bagging / boosting before library comparison |
+| **ML tuning, explanation and forecasting** | Manual/grid/random search; Optuna, SHAP, statsmodels | 01 planned supplements; validation and model understanding first |
+| **DL framework awareness** | TensorFlow | Awareness only; PyTorch remains primary |
 | **Model runtimes (local inference)** | Ollama, llama.cpp / GGUF | 05 |
 | **Serving and gateways** | vLLM, LiteLLM | 05 (awareness) |
 | **Model APIs and cloud platforms** | Azure OpenAI, Microsoft Foundry, other hosted model APIs | 06 (enterprise mapping) |
 | **Structured interfaces** | Pydantic, JSON Schema, DSPy | 06 |
 | **Automation and integration** | n8n, OpenAPI, OAuth2 / OIDC, Playwright, Copilot Studio | 07, 12 |
-| **Retrieval and vector search** | BM25, FAISS, PostgreSQL + pgvector, Qdrant, Azure AI Search | 08 |
+| **Retrieval and search engines** | BM25, OpenSearch, Elasticsearch, FAISS, PostgreSQL + pgvector, Qdrant, Azure AI Search | 08–09; OpenSearch local later, Elasticsearch comparison |
 | **RAG toolkits** | LlamaIndex | 09 |
 | **Protocols** | MCP (agent ↔ tools and data), A2A (agent ↔ agent), AG-UI (agent ↔ UI) | 11 |
 | **Agent frameworks** | LangChain, LangGraph, Microsoft Agent Framework, AutoGen / Semantic Kernel, PydanticAI, OpenAI Agents SDK, CrewAI | 12 |
 | **Backend and data** | FastAPI, PostgreSQL, Redis / RabbitMQ / Kafka | 15 |
+| **Batch/data/ML orchestration** | Apache Airflow | 15 hands-on later; reference from 17 |
+| **ML experiment / model lifecycle** | MLflow (local) | 17; classical-ML parameters, metrics, artifacts and model registry before/alongside LLMOps |
 | **Packaging and delivery** | Docker and Compose, Kubernetes (awareness), GitHub Actions, infrastructure as code | 16–17 |
 | **Evaluation** | Promptfoo, DeepEval / Ragas | 06, 09, 17 |
 | **Observability** | OpenTelemetry, Arize Phoenix | 17 |
 | **Azure / Microsoft mapping** | Azure Functions, Container Apps, Service Bus, Entra ID, Key Vault, Monitor | 17 (conceptual) |
 
 ## How the layers stack
+
+**Orchestration distinction:** n8n is connector-oriented workflow/integration automation. Airflow is Python-defined batch/data/ML pipeline orchestration: DAGs, scheduling, task dependencies, retries, backfills and monitoring. Neither replaces the other.
+
+**Search distinction:** inverted indexes, term frequency / inverse document frequency and BM25 length normalization explain lexical relevance scores. OpenSearch/Elasticsearch provide a search-engine layer for lexical, vector and hybrid comparisons; filters and reranking are evaluated separately. No managed deployment is required. MLflow records experiment/model lifecycle evidence; it does not replace data-pipeline orchestration.
 
 ```text
 APPLICATION      chat UI · automation · agent · RAG service

@@ -324,6 +324,20 @@ Can explain:
 
 ---
 
+## Planned Applied ML Extensions (Supplementary)
+
+Phase 01 core remains **COMPLETE**. These are planned supplements, not a new phase or an addition to the ordered path. The current target remains **Phase 05 — Local Model Inference**. The Cockpit uses its existing cross-cutting area for five grouped concepts linked to the [ML topic](topics/01_machine_learning/README.md#planned-applied-ml-extensions-supplementary); none becomes a prerequisite of the current target or completed core.
+
+- **Problem, data and baselines:** classification, regression, predictive modeling, feature engineering, missing values, outliers, categorical variables, scaling, schema validation and data quality.
+- **Validation, tuning and explanation:** train/validation/test strategy, cross-validation, leakage, imbalance, baseline models, metric selection, manual/grid/random hyperparameter search, optimization and model comparison; feature/permutation importance, local/global explanations and interpretability.
+- **Ensembles:** bagging, boosting, bias/variance, hyperparameters and tabular-data performance. Random Forest and XGBoost (or one equivalent) are hands-on later; LightGBM and CatBoost are comparisons. Do not require all four.
+- **Forecasting:** time ordering, lag/rolling features, temporal splits, walk-forward validation, forecasting metrics and naive/seasonal baselines; scikit-learn with lag features, tree boosting and statsmodels comparison.
+- **Anomaly detection:** supervised/unsupervised framing, distance/statistical baselines, Isolation Forest with scikit-learn and rare-event precision/recall; autoencoders later.
+
+Optuna is a later comparison after manual/grid/random search and cross-validation. SHAP is a later comparison after feature/permutation importance. Neither is a basic-ML prerequisite. No package or implementation is added now.
+
+Practice **business problem → data characteristics → baseline → candidate approaches → metric → validation → compare → simplest adequate solution**. Consider linear/logistic models, trees, Random Forest, boosting, neural networks, LLMs, RAG and agents according to evidence; GenAI is not the default. See [professional capabilities](docs/professional-capabilities.md#applied-ml-and-model-selection).
+
 # Phase 02 — Deep Learning Foundations
 
 **Status:** COMPLETE
@@ -833,7 +847,7 @@ This phase concerns **external embedding models used for retrieval**, not the in
 
 - embedding models, dense vectors, sentence / document embeddings,
 - cosine similarity, normalization,
-- BM25 and sparse (lexical) retrieval concepts,
+- inverted indexes, term frequency, inverse document frequency, BM25 document-length normalization and relevance scores,
 - nearest-neighbor search, approximate nearest neighbors (ANN), HNSW,
 - metadata filtering, chunking and metadata,
 - hybrid retrieval (lexical + vector), reranking,
@@ -844,6 +858,8 @@ This phase concerns **external embedding models used for retrieval**, not the in
 Small future experiments: sentence similarity, semantic search, BM25 versus dense comparison, local vector index, retrieval evaluation. Start with exact in-memory similarity so ranking is visible.
 
 Local technologies to compare (use one or two; mastering all three is not required): **FAISS**, **PostgreSQL + pgvector**, **Qdrant**. No paid vector service.
+
+**OpenSearch — hands-on later:** small local corpus → lexical BM25 query → inspect relevance scores → vector retrieval → hybrid retrieval → compare ranking, filters and reranking. Begin with lexical/index fundamentals; use local Docker only when the experiment is reached, with no managed service. **Elasticsearch — compare / ecosystem awareness**, not a requirement to master both engines. Carry the same ranking baseline into Phase 09 RAG evaluation.
 
 ## Enterprise mapping — Azure AI Search
 
@@ -876,6 +892,8 @@ documents → chunks → embeddings → retrieval → context → LLM → answer
 Evaluate retrieval and generation separately. Small future experiments: minimal local RAG with citations, retrieval failure analysis, a permission-aware retrieval toy. Hybrid retrieval, query rewriting and reranking are compared after a baseline exposes a concrete failure. A small end-to-end RAG experiment belongs in the lab to understand ingestion, retrieval and grounding with controlled data.
 
 Enterprise scenarios used as problem framings: internal knowledge base, technical documentation, policy assistant, support knowledge assistant, document intelligence.
+
+The Phase 08 OpenSearch/BM25 exercise supplies a future local search baseline: compare lexical, vector and hybrid rankings, filters and reranking before assessing grounded answers. Elasticsearch remains a comparison technology. Evaluate retrieval and generation separately; no search engine is installed now.
 
 **LlamaIndex** is a useful framework to *compare* for retrieval, RAG and workflows — after the from-scratch / local RAG experiment, never before it.
 
@@ -1078,7 +1096,7 @@ Run a small controlled adaptation and compare it against a baseline, including a
 
 **Status:** PLANNED
 
-**Track:** bridge. Former Phases 18 and 19; no topic directory yet.
+**Track:** bridge. Former Phases 18 and 19; topic overview: `topics/15_ai_backend_client_integration/README.md`. No experiment implemented yet.
 
 Strong enough for real AI-engineering jobs: agent systems combine API requests, background work, events, tools, human approvals and long-running tasks.
 
@@ -1095,9 +1113,13 @@ Strong enough for real AI-engineering jobs: agent systems combine API requests, 
 
 Understand or compare **Redis**, **RabbitMQ** and **Kafka** (concepts); mastering every broker is not required.
 
+**Apache Airflow — future hands-on pipeline orchestration:** Python-defined DAGs for batch/data/ML workflows, scheduled jobs, dependencies between tasks, retries, backfills, task failure handling and monitoring. Distinguish **n8n**, connector-oriented workflow/integration automation, from **Airflow**, Python-defined batch/data/ML pipeline orchestration. They address different needs; neither replaces the other.
+
 ## Practical Work
 
 Build a small inference service with streaming, cancellation, bounded concurrency, a background-job queue, structured errors, logs and metrics, and a client for it. Add one event-driven interaction (for example a long-running task with a human approval).
+
+A separate bounded future local Airflow DAG can study **extract → validate → transform → train/index → evaluate**, including a retry and a failed task. Document dependencies and rerun/backfill behavior. This is only curriculum planning; implement and install nothing now. Phase 17 revisits its model/data artifacts and lifecycle evidence.
 
 ---
 
@@ -1127,7 +1149,7 @@ Install and run a prototype on another machine without requiring network access.
 
 **Status:** PLANNED
 
-**Track:** bridge. Former Phase 21; no topic directory yet. Where Core, Applied, Software Engineering, LLMOps / MLOps and Enterprise AI converge.
+**Track:** bridge. Former Phase 21; topic overview: `topics/17_production_ai_engineering/README.md`. No experiment implemented yet. Where Core, Applied, Software Engineering, LLMOps / MLOps and Enterprise AI converge.
 
 ## Concepts
 
@@ -1138,6 +1160,8 @@ Install and run a prototype on another machine without requiring network access.
 - **Safety and governance:** security, privacy, prompt-injection defense, permissions, audit trails, compliance awareness,
 - product requirements, acceptance criteria, reliability, maintenance, recovery, local / offline deployment, performance, cost awareness,
 - technical communication: decision records, runbooks, README evidence, explaining trade-offs to non-engineers.
+
+**Traditional ML lifecycle remains explicit alongside LLMOps:** experiment tracking, parameters, metrics, artifacts, reproducibility, model versioning, model registry, deployment lifecycle, monitoring, drift concepts and rollback. **MLflow — future hands-on, local only:** track a small classical-ML baseline/model comparison and inspect artifacts and model versions before or alongside later LLM/agent observability. No Databricks or paid hosting. Reference the Phase 15 Airflow DAG for orchestration; Airflow schedules dependencies while MLflow records experiment/model lifecycle evidence.
 
 ## Azure / Microsoft architecture mapping (conceptual)
 

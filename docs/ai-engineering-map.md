@@ -184,6 +184,18 @@ Learning patterns from data connects inputs, objectives and evaluation.
 - ⬜ **Broader field:** unsupervised learning, regression, additional classical ML models, feature engineering, validation sets, cross-validation, regularization and more systematic evaluation.
 - **Implementation tool:** scikit-learn. Understanding a model and its evaluation is distinct from knowing this library's interface.
 
+### Planned Applied ML Extensions (Supplementary)
+
+Phase 01 core remains complete. These grouped supplements sit in the existing Cockpit cross-cutting area, linked to the [ML topic](../topics/01_machine_learning/README.md#planned-applied-ml-extensions-supplementary); they do not alter the main ordered route or the current Phase 05 target.
+
+- **Problem, data and baselines:** classification, regression, predictive modeling, feature engineering, missing values, outliers, categorical variables, scaling, schema validation and data quality.
+- **Validation, tuning and interpretation:** train/validation/test strategy, cross-validation, leakage, imbalanced data, baseline models, metric selection, manual/grid/random search, hyperparameter optimization and model comparison; feature/permutation importance, local/global explanations and interpretability.
+- **Ensembles / tabular ML:** bagging, boosting, bias/variance, hyperparameters and feature importance. Random Forest and XGBoost (or one equivalent) are hands-on later; LightGBM and CatBoost are comparisons, not four mandatory libraries.
+- **Forecasting:** time ordering, lag/rolling features, temporal splits, walk-forward validation, forecasting metrics and naive/seasonal baselines; compare scikit-learn lag features, tree boosting and statsmodels.
+- **Anomaly detection:** supervised/unsupervised framing, Isolation Forest and distance/statistical baselines, rare-event precision/recall; autoencoder concepts later.
+
+Optuna and SHAP are later comparison tools after search/validation and basic feature/permutation importance respectively. They are not prerequisites for basic ML. The engineering capability is **problem → data → baseline → candidate approaches → metric → validation → compare → simplest adequate solution**, from linear/logistic models or trees through ensembles and neural networks to LLM/RAG/agents only when justified. See the [capability mapping](professional-capabilities.md#applied-ml-and-model-selection).
+
 ## Deep Learning
 
 Trainable layers build representations; an objective and optimizer determine how parameters change.
@@ -219,7 +231,7 @@ NLP includes many language tasks; autoregressive language modelling is the curre
    → ⬜ Context-window handling and broader inference study
 ```
 
-**🟡 Phase 04 remains in progress.** Existing [LLM experiments](../topics/04_llm_engineering/README.md) use a tiny educational model. Character-level vocabulary construction is studied; broader text preprocessing and production tokenizer behavior remain future work. Greedy selection of predictions in a training example is not yet a completed autoregressive generation workflow.
+**Phase 04: EXPERIMENTS COMPLETE (13–30).** Existing [LLM experiments](../topics/04_llm_engineering/README.md) use a tiny educational model; Experiment 30 includes greedy and sampled autoregressive generation. Broader tokenizer behavior and the unrecorded synthesis exercise remain separate future work, not a reason to move the current target away from Phase 05. Curriculum completion does not set personal mastery.
 
 Further study includes temperature, top-k / top-p sampling and context windows. Architectural extensions such as RoPE, KV cache and grouped-query attention are later work. Training on `hello` does not establish language understanding.
 
@@ -273,7 +285,9 @@ Required to build systems a company could trust, applied in every phase: require
 | Internal token embeddings inside Transformers | Map token IDs to trainable vectors used by the language model | ✅ Studied in the token-embedding experiment |
 | Embedding models used for semantic retrieval | Encode queries and documents into vectors suitable for similarity-based retrieval | ⬜ Planned; not demonstrated by a token-table lookup |
 
-Future retrieval study includes embedding models, vector representations, similarity, cosine similarity, semantic search, nearest-neighbor search, vector indexes, chunking, metadata, reranking and retrieval evaluation.
+Future retrieval study includes embedding models, vector representations, similarity, cosine similarity, semantic search, nearest-neighbor search, vector indexes, chunking, metadata, reranking and retrieval evaluation. Phase 08 also makes the lexical/search layer explicit: inverted indexes, term frequency, inverse document frequency, BM25 document-length normalization, relevance scores and filters alongside vector and hybrid retrieval.
+
+**OpenSearch — hands-on later:** small local corpus → BM25 query and score inspection → semantic/vector retrieval → hybrid retrieval → ranking comparison. Use local Docker only when reached, with no managed service. **Elasticsearch — compare / ecosystem awareness.** Phase 09 can reuse these retrieval baselines to evaluate grounding; neither engine is installed or required now.
 
 **Technology choices to learn, not mandatory dependencies:** begin with small in-memory / NumPy comparisons; later consider FAISS, SQLite-based approaches or other local vector indexes when persistence, size or search requirements justify them. No paid vector service is required.
 
@@ -371,6 +385,10 @@ Small multimodal prompting, input/output and evaluation exercises fit the lab. C
 
 FastAPI is one possible service framework; Docker is one possible container tool. First understand API contracts, process boundaries and reproducibility. Small service, packaging and operations exercises belong here when they explain one mechanism or a controlled workflow.
 
+**Phase 15 pipeline orchestration:** Apache Airflow is future hands-on for Python-defined batch/data/ML DAGs, scheduled jobs, task dependencies, retries, backfills, task failure handling and monitoring. A small local extract → validate → transform → train/index → evaluate DAG is planned only. n8n focuses on connector-oriented workflow/integration automation; the two complement each other.
+
+**Phase 17 traditional ML lifecycle:** local MLflow practice should track parameters, metrics, artifacts, reproducibility, model versions/registry, deployment lifecycle, monitoring, drift and rollback in a small classical-ML comparison before or alongside later LLM/agent observability. Reference the Phase 15 Airflow work for orchestration; no Databricks, hosted tracking or paid infrastructure.
+
 ## Advanced / Later Topics
 
 🔹 **Awareness only; not the next checkpoint:** distributed training, GPU optimization, CUDA concepts, mixed precision, KV cache, FlashAttention concepts, Mixture of Experts, distillation, speculative decoding and serving systems. Some terms appear in existing future notes; appearance is not evidence of a completed experiment.
@@ -384,14 +402,18 @@ Names below are grouped by purpose. **Fundamentals first, framework second.** Ex
 | Purpose | Technologies / interfaces | Place in this lab |
 |---|---|---|
 | Core ML / DL | Python, NumPy, pandas, scikit-learn, PyTorch | Used by existing experiments; focus on data, models and optimization |
+| Applied ML extensions | Random Forest, XGBoost; LightGBM, CatBoost | Planned supplements; Random Forest and one boosting implementation hands-on, others compare |
+| Tuning / explanation / forecasting | Optuna, SHAP, statsmodels | Planned compare options, after validation, simple search and baseline interpretation |
+| DL awareness | TensorFlow | Awareness only; PyTorch remains primary |
 | Computer vision | torchvision, matplotlib | Used for datasets and inspection alongside PyTorch |
 | Local inference | Ollama, llama.cpp; GGUF as an artifact format | Planned; learn loading and inference before comparing runtimes |
 | LLM applications | Python interfaces, JSON Schema, Pydantic, FastAPI | Planned; structured outputs and tool calling are interface patterns, not frameworks |
-| Retrieval | Retrieval embedding models, FAISS, SQLite-based approaches, other local vector indexes | Planned; understand vectors and ranking before an index library |
+| Retrieval | BM25, OpenSearch, Elasticsearch, retrieval embedding models, FAISS and local vector indexes | Planned; OpenSearch hands-on later/local only, Elasticsearch compare; indexing and ranking first |
 | Agents and workflows | MCP, LangChain, LangGraph, n8n | Planned; protocol / frameworks / automation platform with different roles, following primitive implementations |
 | Automation foundations | HTTP, REST, webhooks, JSON, n8n (self-hosted) | Planned (Phase 07); workflow fundamentals before the platform |
 | Model adaptation | PyTorch, PEFT | Planned adaptation study; training and evaluation principles precede adapter tooling |
 | Engineering | Git, pytest, Docker concepts, CI, logging / observability | Git is used; dedicated testing, container and operations studies remain planned |
+| Pipeline orchestration / model lifecycle | Apache Airflow, MLflow | Planned hands-on in Phases 15 and 17; local DAGs and classical-ML tracking before added system scope |
 
 Planned additions (all `PLANNED`, tiered as hands-on / compare / awareness / enterprise-mapping in [Professional capabilities and technology tiers](professional-capabilities.md)): vLLM and LiteLLM (serving, gateways); DSPy; BM25, pgvector, Qdrant and Azure AI Search (retrieval); LlamaIndex; A2A and AG-UI (interoperability); Microsoft Agent Framework, PydanticAI, OpenAI Agents SDK, CrewAI; Playwright; Redis, RabbitMQ, Kafka; Docker and Kubernetes; GitHub Actions and OpenTelemetry concepts.
 

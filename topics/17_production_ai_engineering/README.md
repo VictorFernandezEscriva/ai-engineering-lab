@@ -25,6 +25,7 @@ Production is where Core AI and Applied automation converge. Reliability is a me
 - Observability: logging, tracing of LLM / tool / agent steps, metrics, latency, token and cost tracking, drift and feedback loops, OpenTelemetry concepts
 - Security, privacy, safety, governance, audit trails
 - Technical communication: decision records, runbooks, README evidence
+- Traditional ML lifecycle: experiment tracking, parameters, metrics, artifacts, model versioning, model registry, reproducibility, deployment lifecycle, monitoring, drift concepts and rollback
 
 ## Small future Lab experiments
 
@@ -34,6 +35,8 @@ Ideas only; no experiment directory or code exists yet. Larger experiments follo
 - Trace an agent run end to end
 - Prompt rollback exercise
 - Cost and latency report
+- Local MLflow tracking for a small classical-ML baseline/model comparison: log parameters, metrics and artifacts; inspect model versions/registry and reproducibility, then reason about deployment, drift monitoring and rollback. Do this before or alongside later LLM/agent observability; no implementation now.
+- Relate the [Phase 15 Airflow](../15_ai_backend_client_integration/README.md) DAG's task dependencies and failures to lifecycle artifacts and evaluation evidence; orchestration and experiment tracking have different responsibilities
 
 Every applied experiment states its problem, baseline, success metric, what changed, evidence of improvement, remaining failure modes and the simplest architecture that works.
 
@@ -41,6 +44,8 @@ Every applied experiment states its problem, baseline, success metric, what chan
 
 - **Git, GitHub Actions (concepts)** — hands-on at small scale
 - **OpenTelemetry** — concepts
+- **MLflow** — future hands-on, local tracking and model lifecycle only; no Databricks or paid hosting
+- **Apache Airflow** — Phase 15 hands-on technology referenced here for batch/data/ML orchestration and lifecycle integration; complements n8n rather than replacing it
 - **Azure Monitor, Application Insights, Entra ID, Key Vault, Microsoft Foundry (evaluation, tracing, governance)** — enterprise mapping, conceptual; no paid Azure resources
 
 See [Professional capabilities and technology tiers](../../docs/professional-capabilities.md) for tiers. ZERO EXTRA COST: local models, open-source tools and free official resources only; enterprise and paid services are studied conceptually unless explicitly authorized.

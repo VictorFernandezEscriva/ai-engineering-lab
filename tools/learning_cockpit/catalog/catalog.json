@@ -1140,7 +1140,7 @@
       "name": "Query rewriting, multi-query & hybrid RAG",
       "area": "rag",
       "track": "core",
-      "description": "Compare improvements against a baseline that exposed a concrete failure (Phase 09).",
+      "description": "Planned Phase 09: query rewriting, multi-query and hybrid RAG; compare lexical BM25, vector and combined rankings, filters and reranking against a baseline that exposed a concrete failure.",
       "prerequisites": [
         "rag.evaluation",
         "ret.lexical_sparse"
@@ -1663,7 +1663,7 @@
       "name": "BM25 & sparse retrieval",
       "area": "retrieval",
       "track": "core",
-      "description": "Lexical retrieval concepts, BM25 and when sparse beats dense (Phase 08).",
+      "description": "Planned Phase 08: inverted indexes, term frequency, inverse document frequency, BM25 document-length normalization and relevance scores; compare lexical, vector and hybrid retrieval, reranking and filters on a small corpus. OpenSearch hands-on later; Elasticsearch comparison only.",
       "prerequisites": [
         "ret.similarity_search"
       ],
@@ -1680,7 +1680,7 @@
       "name": "ANN, HNSW & vector stores",
       "area": "retrieval",
       "track": "core",
-      "description": "Approximate nearest neighbors, HNSW, metadata filtering and FAISS / pgvector / Qdrant; Azure AI Search as enterprise mapping (Phase 08).",
+      "description": "Approximate nearest neighbors, HNSW, metadata filtering and FAISS / pgvector / Qdrant; later compare OpenSearch vector/hybrid ranking with BM25; Azure AI Search as enterprise mapping (Phase 08).",
       "prerequisites": [
         "ret.similarity_search"
       ],
@@ -2031,6 +2031,154 @@
         "auto.http_webhooks",
         "rag.ingestion",
         "later.adaptation"
+      ],
+      "resources": [],
+      "exercises": [],
+      "planned": true,
+      "content_status": "planned"
+    },
+    {
+      "id": "xc.applied_ml",
+      "name": "Applied ML: problem, data & baselines",
+      "area": "cross",
+      "track": "cross-cutting",
+      "description": "Planned supplementary Phase 01 extensions, outside the ordered route: classification, regression and predictive modeling; missing values, outliers, categorical variables, scaling, schema validation, feature engineering and data quality. Choose linear/logistic models, trees, ensembles, neural networks, LLMs, RAG or agents only when the data and baseline justify them. Phase 01 core remains complete.",
+      "prerequisites": [
+        "ml.overfitting"
+      ],
+      "related": [
+        "xc.problem_framing",
+        "xc.data_engineering"
+      ],
+      "resources": [
+        {
+          "title": "Applied ML extensions (planned scope)",
+          "path": "topics/01_machine_learning/README.md"
+        }
+      ],
+      "exercises": [],
+      "planned": true,
+      "content_status": "planned"
+    },
+    {
+      "id": "xc.ml_validation",
+      "name": "Applied ML: validation, tuning & explanations",
+      "area": "cross",
+      "track": "cross-cutting",
+      "description": "Planned Phase 01 supplement: train/validation/test strategy, cross-validation, leakage, imbalance, metric selection, manual/grid/random hyperparameter search, model comparison and interpretability. Feature/permutation importance and local/global explanations; Optuna and SHAP are later comparisons, not prerequisites.",
+      "prerequisites": [
+        "xc.applied_ml"
+      ],
+      "related": [
+        "xc.evaluation"
+      ],
+      "resources": [
+        {
+          "title": "Applied ML extensions (planned scope)",
+          "path": "topics/01_machine_learning/README.md"
+        }
+      ],
+      "exercises": [],
+      "planned": true,
+      "content_status": "planned"
+    },
+    {
+      "id": "xc.ml_ensembles",
+      "name": "Applied ML: ensembles & tabular modeling",
+      "area": "cross",
+      "track": "cross-cutting",
+      "description": "Planned Phase 01 supplement: bagging versus boosting, bias/variance, feature importance, hyperparameters and tabular-data performance. Random Forest and one boosting implementation hands-on; compare alternatives without mastering every library.",
+      "prerequisites": [
+        "xc.ml_validation"
+      ],
+      "related": [
+        "xc.applied_ml"
+      ],
+      "resources": [
+        {
+          "title": "Applied ML extensions (planned scope)",
+          "path": "topics/01_machine_learning/README.md"
+        }
+      ],
+      "exercises": [],
+      "planned": true,
+      "content_status": "planned"
+    },
+    {
+      "id": "xc.ml_forecasting",
+      "name": "Applied ML: time-series forecasting",
+      "area": "cross",
+      "track": "cross-cutting",
+      "description": "Planned Phase 01 supplement: time ordering, lag and rolling features, temporal train/test splits, walk-forward validation, forecasting metrics and naive/seasonal baselines; compare statsmodels, scikit-learn lag features and tree boosting without temporal leakage.",
+      "prerequisites": [
+        "xc.ml_validation"
+      ],
+      "related": [
+        "xc.ml_ensembles"
+      ],
+      "resources": [
+        {
+          "title": "Applied ML extensions (planned scope)",
+          "path": "topics/01_machine_learning/README.md"
+        }
+      ],
+      "exercises": [],
+      "planned": true,
+      "content_status": "planned"
+    },
+    {
+      "id": "xc.ml_anomaly",
+      "name": "Applied ML: anomaly detection & rare events",
+      "area": "cross",
+      "track": "cross-cutting",
+      "description": "Planned Phase 01 supplement: supervised versus unsupervised anomaly detection, distance/statistical baselines, Isolation Forest with scikit-learn, and precision/recall trade-offs for rare events; autoencoder concepts later.",
+      "prerequisites": [
+        "xc.ml_validation"
+      ],
+      "related": [
+        "dl.binary_classifier"
+      ],
+      "resources": [
+        {
+          "title": "Applied ML extensions (planned scope)",
+          "path": "topics/01_machine_learning/README.md"
+        }
+      ],
+      "exercises": [],
+      "planned": true,
+      "content_status": "planned"
+    },
+    {
+      "id": "later.pipeline_orchestration",
+      "name": "Batch data / ML pipeline orchestration",
+      "area": "backend",
+      "track": "bridge",
+      "description": "Planned Phase 15: Python-defined DAGs, scheduled jobs, task dependencies, retries, backfills, failure handling and monitoring. Later local Apache Airflow exercise: extract → validate → transform → train/index → evaluate. Complements connector-oriented n8n automation; does not replace it.",
+      "prerequisites": [
+        "later.backend"
+      ],
+      "related": [
+        "xc.data_engineering",
+        "auto.n8n",
+        "later.ml_lifecycle"
+      ],
+      "resources": [],
+      "exercises": [],
+      "planned": true,
+      "content_status": "planned"
+    },
+    {
+      "id": "later.ml_lifecycle",
+      "name": "Classical ML lifecycle & local experiment tracking",
+      "area": "production",
+      "track": "bridge",
+      "description": "Planned Phase 17 MLOps: experiment tracking, parameters, metrics, artifacts, reproducibility, model versioning/registry, deployment lifecycle, monitoring, drift and rollback. Use local MLflow on a small classical-ML comparison before or alongside later LLM/agent observability; no hosted service.",
+      "prerequisites": [
+        "xc.ml_validation"
+      ],
+      "related": [
+        "later.llmops",
+        "later.pipeline_orchestration"
       ],
       "resources": [],
       "exercises": [],
@@ -2737,7 +2885,12 @@
       "tier": "hands-on",
       "nodes": [
         "ml.decision_tree",
-        "ml.overfitting"
+        "ml.overfitting",
+        "xc.applied_ml",
+        "xc.ml_validation",
+        "xc.ml_ensembles",
+        "xc.ml_forecasting",
+        "xc.ml_anomaly"
       ],
       "purpose": "Classical ML baselines and evaluation."
     },
@@ -2787,6 +2940,120 @@
         "later.cloud_azure"
       ],
       "purpose": "Declarative infrastructure; vocabulary only, no resources created."
+    },
+    {
+      "id": "random-forest",
+      "name": "Random Forest",
+      "tier": "hands-on",
+      "nodes": [
+        "xc.ml_ensembles"
+      ],
+      "purpose": "Planned Phase 01 supplement: scikit-learn bagging baseline, bias/variance, hyperparameters and feature importance; not an installed new dependency."
+    },
+    {
+      "id": "xgboost",
+      "name": "XGBoost",
+      "tier": "hands-on",
+      "nodes": [
+        "xc.ml_ensembles"
+      ],
+      "purpose": "Planned later hands-on gradient boosting implementation; compare against simple baselines and Random Forest. One suitable boosting implementation is enough."
+    },
+    {
+      "id": "lightgbm",
+      "name": "LightGBM",
+      "tier": "compare",
+      "nodes": [
+        "xc.ml_ensembles"
+      ],
+      "purpose": "Planned comparison of tabular boosting trade-offs; mastering every boosting library is not required."
+    },
+    {
+      "id": "catboost",
+      "name": "CatBoost",
+      "tier": "compare",
+      "nodes": [
+        "xc.ml_ensembles"
+      ],
+      "purpose": "Planned comparison of categorical-feature handling and tabular boosting trade-offs."
+    },
+    {
+      "id": "optuna",
+      "name": "Optuna",
+      "tier": "compare",
+      "nodes": [
+        "xc.ml_validation"
+      ],
+      "purpose": "Later hyperparameter optimization comparison after manual, grid/random search and cross-validation; not a basic-ML prerequisite."
+    },
+    {
+      "id": "shap",
+      "name": "SHAP",
+      "tier": "compare",
+      "nodes": [
+        "xc.ml_validation"
+      ],
+      "purpose": "Later practical comparison of local/global model explanations after feature and permutation importance; explanations do not establish causality."
+    },
+    {
+      "id": "statsmodels",
+      "name": "statsmodels",
+      "tier": "compare",
+      "nodes": [
+        "xc.ml_forecasting"
+      ],
+      "purpose": "Planned local forecasting/statistical-baseline comparison alongside engineered lag features and tree models."
+    },
+    {
+      "id": "apache-airflow",
+      "name": "Apache Airflow",
+      "tier": "hands-on",
+      "nodes": [
+        "later.pipeline_orchestration",
+        "later.ml_lifecycle"
+      ],
+      "purpose": "Future Phase 15 local Python-defined batch/data/ML DAGs; Phase 17 lifecycle reference. Scheduled dependencies, retries, backfills and monitoring; complements n8n integration automation."
+    },
+    {
+      "id": "opensearch",
+      "name": "OpenSearch",
+      "tier": "hands-on",
+      "nodes": [
+        "ret.lexical_sparse",
+        "ret.vector_indexes",
+        "rag.hybrid"
+      ],
+      "purpose": "Hands-on later, Phases 08–09: small local corpus, BM25 scores, vector/hybrid ranking, filters and reranking comparisons. Local Docker only when reached; no managed service."
+    },
+    {
+      "id": "elasticsearch",
+      "name": "Elasticsearch",
+      "tier": "compare",
+      "nodes": [
+        "ret.lexical_sparse",
+        "ret.vector_indexes",
+        "rag.hybrid"
+      ],
+      "purpose": "Search-engine comparison / ecosystem awareness for lexical, vector and hybrid retrieval; no hosted dependency or requirement to master both engines."
+    },
+    {
+      "id": "mlflow",
+      "name": "MLflow",
+      "tier": "hands-on",
+      "nodes": [
+        "later.ml_lifecycle",
+        "later.llmops"
+      ],
+      "purpose": "Planned Phase 17 local tracking of classical-ML parameters, metrics and artifacts, model versions/registry and reproducibility before or alongside LLM/agent observability. No Databricks or paid hosting."
+    },
+    {
+      "id": "tensorflow",
+      "name": "TensorFlow",
+      "tier": "awareness",
+      "nodes": [
+        "dl.binary_classifier"
+      ],
+      "purpose": "Ecosystem awareness only; PyTorch remains the primary deep-learning framework and no TensorFlow practice or installation is required."
     }
   ],
   "documents": [
@@ -3037,6 +3304,27 @@
         "auto.rules_vs_ai",
         "later.cloud_azure"
       ]
+    },
+    {
+      "id": "applied_model_selection",
+      "name": "Applied ML and simplest adequate model selection",
+      "nodes": [
+        "xc.applied_ml",
+        "xc.ml_validation",
+        "xc.ml_ensembles",
+        "xc.ml_forecasting",
+        "xc.ml_anomaly",
+        "xc.problem_framing"
+      ]
+    },
+    {
+      "id": "ml_lifecycle",
+      "name": "ML pipelines and model lifecycle",
+      "nodes": [
+        "later.pipeline_orchestration",
+        "later.ml_lifecycle",
+        "later.llmops"
+      ]
     }
   ],
   "roles": [
@@ -3048,7 +3336,9 @@
         "tool_integration",
         "testing_evaluation",
         "backend",
-        "observability"
+        "observability",
+        "applied_model_selection",
+        "ml_lifecycle"
       ],
       "areas": [
         "llm",

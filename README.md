@@ -20,7 +20,7 @@ The objective is to understand how AI systems work internally and how their comp
 | Phases | Domain | Track | Status |
 |---|---|---|---|
 | [01](topics/01_machine_learning/README.md) · [02](topics/02_deep_learning/README.md) · [03](topics/03_computer_vision/README.md) | ML · Deep Learning · Computer Vision | A — Core | foundations complete |
-| [04](topics/04_llm_engineering/README.md) | LLM Engineering | A — Core | in progress |
+| [04](topics/04_llm_engineering/README.md) | LLM Engineering | A — Core | experiments complete |
 | [05](topics/05_local_models_inference/README.md) · [06](topics/06_llm_application_interfaces/README.md) | Local models · LLM interfaces | Bridge | planned |
 | [07](topics/07_ai_automation_foundations/README.md) | AI Automation Foundations | B — Applied | planned |
 | [08](topics/08_embeddings_semantic_retrieval/README.md) · [09](topics/09_rag_knowledge_systems/README.md) | Embeddings & retrieval · RAG | Core · Bridge | planned |
@@ -187,7 +187,7 @@ It is not the repository directory structure.
 | Machine Learning Foundations | Complete |
 | Deep Learning Foundations | Complete |
 | Computer Vision Foundations | Complete |
-| LLM Fundamentals | In progress |
+| LLM Fundamentals | Experiments complete |
 | Local Model Inference (Phase 05) | Planned |
 | LLM Application Interfaces (Phase 06) | Planned |
 | AI Automation Foundations (Phase 07) | Planned |

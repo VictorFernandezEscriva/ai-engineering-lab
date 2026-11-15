@@ -39,6 +39,7 @@ Ideas only; no experiment directory or code exists yet. Larger experiments follo
 - Retrieval failure analysis
 - Permission-aware retrieval toy
 - Hybrid retrieval or query rewriting once a baseline exposes a failure
+- Reuse the Phase 08 local OpenSearch/BM25 baseline to compare lexical, vector and hybrid rankings, filters and reranking before evaluating grounded answers; inspect relevance scores and citation support separately
 
 Every applied experiment states its problem, baseline, success metric, what changed, evidence of improvement, remaining failure modes and the simplest architecture that works.
 
@@ -47,6 +48,8 @@ Every applied experiment states its problem, baseline, success metric, what chan
 - **From-scratch local RAG** — hands-on
 - **LlamaIndex** — compare: retrieval / RAG / workflows framework, only after the from-scratch experiment
 - **Azure AI Search** — enterprise mapping for enterprise RAG and access control
+- **OpenSearch** — hands-on later, continuing Phase 08 lexical/vector/hybrid search; small local corpus and local Docker only when reached
+- **Elasticsearch** — comparison / ecosystem awareness; no hosted dependency or requirement to master both engines
 
 See [Professional capabilities and technology tiers](../../docs/professional-capabilities.md) for tiers. ZERO EXTRA COST: local models, open-source tools and free official resources only; enterprise and paid services are studied conceptually unless explicitly authorized.
 

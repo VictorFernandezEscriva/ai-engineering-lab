@@ -1,6 +1,6 @@
 # Professional capabilities and technology tiers
 
-Reference for the final curriculum enrichment of Phases 05–17. It does not add phases. Everything here is a **curriculum target**; nothing implies the learner already has the skill. ZERO EXTRA COST applies: enterprise and cloud services are studied from documentation and mapped to concepts, never activated.
+Reference for curriculum enrichment of Phases 05–17 and planned supplementary Applied ML extensions to Phase 01. It does not add phases or reopen completed core experiments. Everything here is a **curriculum target**; nothing implies the learner already has the skill. ZERO EXTRA COST applies: enterprise and cloud services are studied from documentation and mapped to concepts, never activated.
 
 Target roles: AI Engineer, LLM Engineer, RAG Engineer, AI Agent Engineer, AI Automation Engineer, AI Solutions Engineer, Cloud AI Engineer, AI Solutions Architect. Main direction: **AI Automation & Agentic Systems Engineer** with strong Core AI foundations.
 
@@ -19,17 +19,39 @@ The machine-readable registry is `technologies` in `tools/learning_cockpit/catal
 
 | Phase | Hands-on | Compare / awareness | Enterprise mapping |
 |---|---|---|---|
+| 01 supplements (outside ordered route) | Random Forest, XGBoost or one equivalent boosting implementation; scikit-learn first | LightGBM, CatBoost, Optuna (later), SHAP, statsmodels | — |
+| 02–04 | PyTorch remains the primary DL framework | TensorFlow awareness only | — |
 | 05 | Ollama, llama.cpp / GGUF | vLLM (serving), LiteLLM (gateway) | — |
 | 06 | Pydantic, JSON Schema, OpenAI-compatible HTTP | DSPy (later) | Azure OpenAI, Microsoft Foundry endpoints |
 | 07 | n8n, OpenAPI, Playwright (fallback only) | OAuth2 / OIDC | Copilot Studio |
-| 08 | one or two of FAISS, PostgreSQL + pgvector, Qdrant | BM25 | Azure AI Search |
-| 09 | from-scratch local RAG | LlamaIndex | Azure AI Search |
+| 08 | BM25 baseline, FAISS / pgvector options, OpenSearch (later, local Docker) | Qdrant, Elasticsearch (comparison / ecosystem awareness) | Azure AI Search |
+| 09 | from-scratch local RAG; reuse the local OpenSearch ranking baseline | LlamaIndex, Elasticsearch | Azure AI Search |
 | 10 | agent loop from scratch | — | — |
 | 11 | MCP | A2A (awareness-to-practice), AG-UI (awareness) | — |
 | 12 | LangChain, LangGraph, n8n AI, Microsoft Agent Framework | PydanticAI, LlamaIndex workflows, OpenAI Agents SDK, CrewAI; AutoGen / Semantic Kernel (historical) | Microsoft Foundry, Copilot Studio |
-| 15 | FastAPI, Pydantic, PostgreSQL | Redis, RabbitMQ, Kafka (concepts) | Service Bus, Event Grid |
+| 15 | FastAPI, Pydantic, PostgreSQL, Apache Airflow (future local DAG) | Redis, RabbitMQ, Kafka (concepts) | Service Bus, Event Grid |
 | 16 | Docker, Docker Compose | Kubernetes fundamentals, Helm (awareness) | AKS, Container Apps |
-| 17 | Git, GitHub Actions (concepts) | OpenTelemetry (concepts) | Azure Monitor, Application Insights, Entra ID, Key Vault |
+| 17 | Git, GitHub Actions (concepts), MLflow (local classical-ML tracking first); Airflow reference from 15 | OpenTelemetry (concepts) | Azure Monitor, Application Insights, Entra ID, Key Vault |
+
+## Applied ML and Model Selection
+
+**Planned supplementary concepts, not a reopened Phase 01.** The existing catalog supports them in its cross-cutting area, linked to the [ML topic scope](../topics/01_machine_learning/README.md#planned-applied-ml-extensions-supplementary). Phase 01 core stays complete; the ordered path, target `local.inference`, completed-through `llm.generation` and personal mastery remain unchanged.
+
+The professional capability is **business problem → data characteristics → baseline → candidate approaches → evaluation metric → validation → compare → choose the simplest adequate solution**. Select among linear/logistic models, trees, Random Forest, gradient boosting, neural networks, LLMs, RAG and agents according to evidence. GenAI is not the default.
+
+- **Problem and data:** classification, regression, predictive modeling, feature engineering, missing values, outliers, categorical variables, normalization/scaling, schema validation and data quality.
+- **Reliable selection and explanation:** train/validation/test strategy, cross-validation, leakage, imbalance, baseline models, metric selection, manual/grid/random search, hyperparameter optimization, model comparison and interpretability; feature/permutation importance and local/global explanations.
+- **Ensembles:** bagging, boosting, bias/variance, hyperparameters and tabular-data performance. Practice Random Forest and one boosting implementation; compare LightGBM and CatBoost without requiring mastery of all alternatives.
+- **Forecasting:** time ordering, lag/rolling features, temporal splits, walk-forward validation, forecasting metrics and baseline forecasting; compare statsmodels with scikit-learn lag features and tree boosting.
+- **Anomaly detection:** supervised vs unsupervised framing, Isolation Forest, distance/statistical baselines and rare-event precision/recall trade-offs; autoencoder concepts later.
+
+Optuna follows manual/grid/random search and cross-validation; SHAP follows basic feature/permutation importance. Both are **compare** options with possible later practice, not prerequisites. No package is installed by adding metadata.
+
+## Pipeline, Search and ML Lifecycle Capabilities
+
+- **Phase 15 — Apache Airflow:** future hands-on Python-defined batch/data/ML orchestration: DAGs, scheduled jobs, dependencies, retries, backfills, task failure handling and monitoring. A bounded local extract → validate → transform → train/index → evaluate exercise is planned only. n8n addresses connector-oriented workflow/integration automation; it complements Airflow rather than being replaced by it.
+- **Phases 08–09 — BM25 and OpenSearch:** inverted indexes, term frequency, inverse document frequency, document-length normalization, relevance scores, lexical/vector/hybrid retrieval, filters and reranking. OpenSearch is hands-on later using local Docker and a small corpus; Elasticsearch is comparison / ecosystem awareness. No managed search service is required.
+- **Phase 17 — MLflow:** local classical-ML experiment tracking for parameters, metrics and artifacts, reproducibility, model versioning/registry, deployment lifecycle, monitoring, drift and rollback. Practice on a small baseline/model comparison before or alongside LLM/agent observability. Reference Phase 15 Airflow for task orchestration, not as a replacement for lifecycle tracking. No Databricks or paid hosting.
 
 ## Microsoft / Azure mapping (not a separate universe)
 
