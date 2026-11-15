@@ -21,8 +21,9 @@ class CatalogTests(unittest.TestCase):
 
     def test_loads_and_has_real_exercises(self):
         llm = [e for e in self.catalog["exercises"] if e["area"] == "llm"]
-        self.assertEqual(len(llm), 17)
         on_disk = sorted(p.name for p in (REPO_ROOT / "topics/04_llm_engineering").iterdir() if p.is_dir())
+        self.assertEqual(len(llm), len(on_disk))  # derived: every LLM experiment folder is cataloged
+        self.assertEqual(len(llm), 18)  # Experiments 13-30
         self.assertEqual(sorted(e["path"].split("/")[-1] for e in llm), on_disk)
 
     def test_every_topic_exercise_dir_is_cataloged(self):
@@ -159,20 +160,24 @@ class MapAndTopicAlignmentTests(unittest.TestCase):
         broken(lambda c: c["nodes"][0].update(track="nope"))
 
     def test_default_target_matches_roadmap_next(self):
-        self.assertEqual(self.catalog["default_target"], "llm.generation")
+        # Experiment 30 is complete; the next learning phase is Phase 05 (first concept: local.inference).
+        self.assertEqual(self.catalog["default_target"], "local.inference")
+        self.assertEqual(self.nodes["local.inference"]["area"], "local")
+        self.assertEqual(self.nodes["local.inference"]["prerequisites"], ["llm.generation"])
         roadmap = (REPO_ROOT / "ROADMAP.md").read_text(encoding="utf-8")
-        self.assertRegex(roadmap, r"\| 30 \| Autoregressive Generation and Sampling \|[^\n]*\| \*\*NEXT")
+        self.assertNotRegex(roadmap, r"\| 30 \| Autoregressive Generation and Sampling \|[^\n]*NEXT")
+        self.assertRegex(roadmap, r"\| 30 \| Autoregressive Generation and Sampling \|[^\n]*\| COMPLETE \|")
 
     def test_completed_through_overlay_is_consistent(self):
         done = self.catalog["completed_through"]
-        self.assertEqual(done["node"], "llm.training_loop")
+        self.assertEqual(done["node"], "llm.generation")
         covered = {n["id"] for n in self.catalog["nodes"] if n["exercises"]}  # same rule as the UI
         self.assertIn(done["node"], covered)
         self.assertNotIn(self.catalog["default_target"], covered)  # target is not yet covered
         for nid in covered:  # covered set is closed under prerequisites
             self.assertTrue(set(self.nodes[nid]["prerequisites"]) <= covered, nid)
         roadmap = (REPO_ROOT / "ROADMAP.md").read_text(encoding="utf-8")
-        self.assertRegex(roadmap, r"\| 29 \| Language-Model Training Loop \|[^\n]*\| COMPLETE \|")
+        self.assertRegex(roadmap, r"\| 30 \| Autoregressive Generation and Sampling \|[^\n]*\| COMPLETE \|")
         bad = copy.deepcopy(self.catalog)
         bad["completed_through"]["node"] = "nope"
         with self.assertRaises(CatalogError):
@@ -196,9 +201,9 @@ class CurriculumExpansionTests(unittest.TestCase):
         self.techs = {t["id"]: t for t in self.catalog["technologies"]}
 
     def test_position_and_phase_structure_unchanged(self):
-        self.assertEqual(self.catalog["default_target"], "llm.generation")
-        self.assertEqual(self.catalog["completed_through"]["node"], "llm.training_loop")
-        self.assertEqual(len(self.catalog["exercises"]), 29)
+        self.assertEqual(self.catalog["default_target"], "local.inference")
+        self.assertEqual(self.catalog["completed_through"]["node"], "llm.generation")
+        self.assertEqual(len(self.catalog["exercises"]), 30)
         self.assertEqual(len(self.catalog["areas"]), 18)  # 17 phases + cross-cutting; no phase added
 
     def test_new_concepts_exist_and_are_planned_without_exercises(self):
@@ -278,7 +283,7 @@ class AtlasTests(unittest.TestCase):
             if n["exercises"]:
                 readmes = {e["readme"] for e in self.catalog["exercises"] if e["id"] in n["exercises"]}
                 self.assertEqual((n["content_status"], n["content_path"] in readmes), ("available", True), n["id"])
-        self.assertEqual(self.nodes["llm.generation"]["content_status"], "partial")  # Experiment 30 has no theory yet
+        self.assertEqual(self.nodes["llm.generation"]["content_status"], "available")  # Experiment 30 README is its theory
 
     def test_invalid_content_metadata_rejected(self):
         self.broken(lambda c: c["nodes"][0].update(content_status="nope"))
@@ -365,10 +370,11 @@ class OrientationTests(unittest.TestCase):
         self.catalog = load_catalog()
 
     def test_global_experiment_numbers_follow_catalog_order(self):
-        self.assertEqual([e["number"] for e in self.catalog["exercises"]], list(range(1, 30)))
+        self.assertEqual([e["number"] for e in self.catalog["exercises"]], list(range(1, 31)))
         by_id = {e["id"]: e for e in self.catalog["exercises"]}
         self.assertEqual(by_id["ex-llm-01_tokenization"]["number"], 13)   # roadmap: Experiment 13
         self.assertEqual(by_id["ex-llm-17_training_loop"]["number"], 29)  # roadmap: Experiment 29
+        self.assertEqual(by_id["ex-llm-18_autoregressive_generation_sampling"]["number"], 30)  # roadmap: Experiment 30
 
     def test_roadmap_experiment_table_matches_catalog(self):
         roadmap = (REPO_ROOT / "ROADMAP.md").read_text(encoding="utf-8")
@@ -589,10 +595,10 @@ class AppTests(unittest.TestCase):
         status, body = self.request("GET", "/api/catalog")
         catalog = json.loads(body)
         self.assertEqual(status, 200)
-        self.assertEqual(len(catalog["exercises"]), 29)
+        self.assertEqual(len(catalog["exercises"]), 30)
         self.assertTrue(catalog["technologies"])
-        self.assertEqual(catalog["default_target"], "llm.generation")
-        self.assertEqual(catalog["completed_through"]["node"], "llm.training_loop")
+        self.assertEqual(catalog["default_target"], "local.inference")
+        self.assertEqual(catalog["completed_through"]["node"], "llm.generation")
         self.assertEqual(len(catalog["tracks"]), 4)
         state = json.loads(self.request("GET", "/api/state")[1])
         self.assertEqual(state["status"], {})  # overlay never writes mastery

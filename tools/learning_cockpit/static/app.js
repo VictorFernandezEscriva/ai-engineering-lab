@@ -304,10 +304,10 @@ function overviewSvg() {
   // Natural size first; if the 9 stacked rows are taller than the window, scale the whole drawing down
   // (never below 90%) and widen the virtual canvas so the width is still filled.
   const G = 14, TG = 22, VG = 12, f = 1.05;
-  const HEAD = Math.round(60 * f), CROSSH = Math.round(40 * f), OH = Math.round(88 * f);
+  const HEAD = Math.round(76 * f), CROSSH = Math.round(40 * f), OH = Math.round(88 * f);
   const natural = HEAD + rows * (OH + VG) + CROSSH + 34;
   const scale = clampN(avail.h / natural, 0.9, 1);
-  const OW = clampN((avail.w / scale - 2 * PAD - nCols * G - (COLS.length - 1) * TG) / nCols, 190, 420);
+  const OW = clampN(((avail.w - 16) / scale - 2 * PAD - nCols * G - (COLS.length - 1) * TG) / nCols, 190, 420);
   const colX = {};
   let x = PAD;
   for (const t of COLS) { colX[t] = x; x += perTrack[t] * (OW + G) + TG - G; }
@@ -324,8 +324,8 @@ function overviewSvg() {
   for (const t of COLS) {
     const tr = catalog.tracks.find((r) => r.id === t);
     put(svg, sv("rect", { class: "lane track-" + t, x: colX[t] - 6, y: 4, width: perTrack[t] * (OW + G) + 2, height: crossY - 8, rx: 10 }),
-      sv("text", { class: "lane-title track-head", x: colX[t] + 4, y: 24 * f, ...fs(13) }, tr.name.toUpperCase()),
-      wrap(tr.description, Math.floor((perTrack[t] * (OW + G) - 12) / (6.2 * f)), 2).map((l, i) => sv("text", { class: "lane-sub", x: colX[t] + 4, y: 40 * f + i * 12 * f, ...fs(10.5) }, l)));
+      wrap(tr.name.toUpperCase(), Math.floor((perTrack[t] * (OW + G) - 12) / (10.6 * f)), 2).map((l, i) => sv("text", { class: "lane-title track-head", x: colX[t] + 4, y: (24 + i * 16) * f, ...fs(13) }, l)),
+      wrap(tr.description, Math.floor((perTrack[t] * (OW + G) - 12) / (6.2 * f)), 2).map((l, i) => sv("text", { class: "lane-sub", x: colX[t] + 4, y: 56 * f + i * 12 * f, ...fs(10.5) }, l)));
   }
   const edges = [];
   for (const b of phases) for (const a of preds[b.id]) {

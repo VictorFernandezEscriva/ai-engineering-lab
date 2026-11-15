@@ -50,11 +50,11 @@ Phase purpose, conceptual progression, experiment index and status. The theory, 
     → ✅ Attention: Q / K / V → causal masking → multiple heads
     → ✅ Projection / residuals / LayerNorm / FFN → Transformer stack
     → ✅ LM Head / logits → Softmax → next-token loss → training
-    → ⬜ Autoregressive generation + sampling [Experiment 30: NEXT]
+    → ✅ Autoregressive generation + sampling
     → ⬜ Local inference → structured interfaces / tool calling → agents
 ```
 
-**Phase 04 remains IN PROGRESS.** Experiments 13–29 are complete; Experiment 30 is next, not completed. The token embeddings studied here are internal model representations. Retrieval embedding models for semantic search are a separate planned branch.
+**Phase 04 experiments 13–30 are complete** (the synthesis exercise is not recorded). Phase 05 is the next learning phase. The token embeddings studied here are internal model representations. Retrieval embedding models for semantic search are a separate planned branch.
 
 PyTorch supports the current mechanism-level experiments. Local runtimes and later MCP / LangChain / LangGraph / n8n study are tools and interfaces, not substitutes for these fundamentals. See the [field map](../../docs/ai-engineering-map.md#nlp-and-llm-fundamentals) and [selected route](../../ROADMAP.md#route-after-phase-04).
 
@@ -81,7 +81,7 @@ PyTorch supports the current mechanism-level experiments. Local runtimes and lat
 | 27 | [Backpropagation and Gradients](15_backpropagation_gradients/README.md) | `15_backpropagation_gradients` | COMPLETE | gradients per parameter |
 | 28 | [Optimizer Update](16_optimizer_update/README.md) | `16_optimizer_update` | COMPLETE | `optimizer.step()` changes parameters |
 | 29 | [Language-Model Training Loop](17_training_loop/README.md) | `17_training_loop` | COMPLETE | repeated training; a tiny trained LM |
-| 30 | Autoregressive Generation and Sampling | _(not created yet)_ | **NEXT** | training vs inference |
+| 30 | [Autoregressive Generation and Sampling](18_autoregressive_generation_sampling/README.md) | `18_autoregressive_generation_sampling` | COMPLETE | generation loop, greedy vs sampling |
 
 ## Conceptual progression
 
@@ -92,7 +92,7 @@ TEXT → TOKENS → TOKEN IDs
   → projection + residual → LayerNorm → FFN → TRANSFORMER BLOCK → STACK
   → LM HEAD → VOCABULARY LOGITS → SOFTMAX → NEXT-TOKEN PROBABILITIES
   → SHIFTED TARGETS + CrossEntropyLoss → BACKPROPAGATION → OPTIMIZER UPDATE
-  → TRAINING LOOP → (next) AUTOREGRESSIVE GENERATION
+  → TRAINING LOOP → AUTOREGRESSIVE GENERATION
 ```
 
 ## Key synthesis

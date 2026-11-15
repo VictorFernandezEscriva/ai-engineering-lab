@@ -13,9 +13,9 @@ This is a **map of the field**, not a requirement to master every branch before 
 | ⬜ Planned | Future study, with no completion claim |
 | 🔹 Advanced / later | Awareness or deeper study beyond the immediate route; not a completion claim |
 
-The foundation phases in ML, DL and CV are recorded as complete. **Phase 04 — Transformer and LLM Fundamentals is in progress.** Experiments 13–29 cover tokenization through the training loop. [Experiment 29](../topics/04_llm_engineering/17_training_loop/README.md) records a loss reduction from `2.8116908073425293` to `0.011777641251683235` on the tiny training sequence; this demonstrates optimization and memorization, not general language understanding.
+The foundation phases in ML, DL and CV are recorded as complete. **Phase 04 — Transformer and LLM Fundamentals experiments 13–30 are complete.** They cover tokenization through autoregressive generation. [Experiment 29](../topics/04_llm_engineering/17_training_loop/README.md) records a loss reduction from `2.8116908073425293` to `0.011777641251683235` on the tiny training sequence; this demonstrates optimization and memorization, not general language understanding.
 
-**Next: Experiment 30 — Autoregressive Generation and Sampling.** It remains `NEXT` in the roadmap; no experiment directory or completed result exists for it yet. Current progress comes from the [topic overviews](../README.md#current-progress) and individual experiment notes, not from the presence of a term in this map. The dated [verification log](verification.md) is historical and is not a complete index of subsequent learning.
+**Next: Phase 05 — Local Models and Inference.** [Experiment 30](../topics/04_llm_engineering/18_autoregressive_generation_sampling/README.md) (generation and sampling) is complete. Current progress comes from the [topic overviews](../README.md#current-progress) and individual experiment notes, not from the presence of a term in this map. The dated [verification log](verification.md) is historical and is not a complete index of subsequent learning.
 
 ## Two Complementary Tracks
 
@@ -215,7 +215,7 @@ NLP includes many language tasks; autoregressive language modelling is the curre
    → ✅ LM Head → logits → Softmax → next-token probabilities
    → ✅ Shifted targets + CrossEntropyLoss
    → ✅ Backpropagation + gradients + optimization + training loops
-   → ⬜ Autoregressive generation + sampling [Experiment 30: NEXT]
+   → ✅ Autoregressive generation + sampling
    → ⬜ Context-window handling and broader inference study
 ```
 

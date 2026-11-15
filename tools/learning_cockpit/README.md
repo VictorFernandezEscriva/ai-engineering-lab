@@ -56,12 +56,12 @@ Three independent things are shown on the map:
 | Concept | Where it comes from | Shown as |
 |---|---|---|
 | **Completed through** (Experiment 29) | `completed_through` in the catalog, mirroring `ROADMAP.md`; a node counts as *lab path completed* when it has exercise folders | green bar on the node, green lines between covered nodes, top banner |
-| **Current target** (Experiment 30 by default) | SQLite `plan.next_node_id`, else catalog `default_target` | **YOU ARE HERE** marker and glow, top banner |
+| **Current target** (Phase 05 `local.inference` by default) | SQLite `plan.next_node_id`, else catalog `default_target` | **YOU ARE HERE** marker and glow, top banner |
 | **Mastery** | SQLite `mastery` rows; no row = `pending` | glyph and border style |
 
 Nodes on the completed lab path are deliberately *not* auto-rated: coverage is an overlay, no mastery rows are seeded, and an existing `progress.db` is never modified by it. Rate nodes yourself (`practiced` is the honest choice for exercises you have run; `validated` needs evidence). When the roadmap advances, update `completed_through` and `default_target` in the catalog.
 
-**YOU ARE HERE** marks the *current learning target*. It is independent of mastery: a node can be the target while `pending`. It is read from the personal database (`plan.next_node_id`, set from a node panel or the dashboard). Until one is stored, the map uses `default_target` from the catalog (`llm.generation`), which mirrors `ROADMAP.md` (Experiment 29 complete, Experiment 30 next). That default is a single node id, not a copy of the roadmap, and nothing synchronizes the two: if the roadmap moves on, update `default_target` or set the target in the UI. The map is never validated visually by the tests; check it in a browser.
+**YOU ARE HERE** marks the *current learning target*. It is independent of mastery: a node can be the target while `pending`. It is read from the personal database (`plan.next_node_id`, set from a node panel or the dashboard). Until one is stored, the map uses `default_target` from the catalog (`llm.generation`), which mirrors `ROADMAP.md` (Experiment 30 complete, Phase 05 next). That default is a single node id, not a copy of the roadmap, and nothing synchronizes the two: if the roadmap moves on, update `default_target` or set the target in the UI. The map is never validated visually by the tests; check it in a browser.
 
 Area numbering follows the repository convention `topics/NN_*` = `ROADMAP.md` Phase NN. Every phase 01–17 is its own area; Phases 05–17 are planned areas with README-only topic directories. Only the "Cross-cutting Skills" lane has no topic directory. Concept ids such as `later.backend` predate the split of the old grouped lane into Phases 13–17 and are kept unchanged because ids are the keys of your personal progress.
 
@@ -77,7 +77,7 @@ catalog/catalog.json      = thin index: ids, one-line summaries, prerequisites, 
 data/progress.db (SQLite) = mutable personal state: statuses, evidence, next step, tasks, sessions
 ```
 
-The catalog does not hold theory; read the linked files for that. A node existing in the catalog says nothing about whether you have studied it. The "next step" field is a free operational note (optionally pointing at a node); it does not replace `ROADMAP.md`, and nothing synchronizes the two. The current position in the roadmap (Experiment 29 complete, Experiment 30 next) is stated in `ROADMAP.md`, not here.
+The catalog does not hold theory; read the linked files for that. A node existing in the catalog says nothing about whether you have studied it. The "next step" field is a free operational note (optionally pointing at a node); it does not replace `ROADMAP.md`, and nothing synchronizes the two. The current position in the roadmap (Experiment 30 complete, Phase 05 next) is stated in `ROADMAP.md`, not here.
 
 ## Three separate kinds of data
 

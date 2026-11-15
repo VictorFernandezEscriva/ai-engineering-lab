@@ -231,7 +231,7 @@ This builds a track record of engineering outcomes rather than demos.
 
 ## Route After Phase 04
 
-**Current:** Phase 04 is `IN PROGRESS`; Experiments 13–29 are recorded as complete. **Experiment 29 — Language-Model Training Loop is `COMPLETE`. Experiment 30 — Autoregressive Generation and Sampling remains `NEXT`.** Its practical generation workflow has not been completed.
+**Current:** Phase 04 experiments 13–30 are recorded as complete (run and documented). **Experiment 30 — Autoregressive Generation and Sampling is `COMPLETE`.** The Phase 04 synthesis exercise below is not recorded. **Phase 05 — Local Models and Inference is the next learning phase.** Curriculum progress is not personal mastery; mastery is set by the learner.
 
 **Then:** Phase 05 — Local Models and Inference, followed by the combined route below.
 
@@ -239,7 +239,7 @@ Existing phase numbers 01–05 and completed experiment history are retained. Ph
 
 | Route block | Phases | Track | Focus and readiness to continue |
 |---|---|---|---|
-| 1. Finish the current LLM workflow | Phase 04, Experiment 30 | A | Connect final-position logits, token selection and repeated generation; distinguish training from inference |
+| 1. Finish the current LLM workflow (done) | Phase 04, Experiment 30 | A | Connect final-position logits, token selection and repeated generation; distinguish training from inference |
 | 2. Run a local model | Phase 05 | A / bridge | Loading, runtimes, hardware, quantization, benchmarking |
 | 3. Call it from code | Phase 06 | bridge | Chat messages, streaming, structured outputs, validation, first controlled tool call; handle malformed responses and failures |
 | 4. Automation fundamentals | Phase 07 | B | Process decomposition, deterministic workflows, HTTP / REST / webhooks, reliability, human approval, n8n basics; rules versus AI |
@@ -570,7 +570,7 @@ Can explain:
 
 # Phase 04 — Transformer and LLM Fundamentals
 
-**Status:** IN PROGRESS (Experiments 13–29 COMPLETE; Experiment 30 is the current target)
+**Status:** EXPERIMENTS 13–30 COMPLETE (synthesis exercise not yet recorded; personal mastery is tracked separately)
 
 ## Goal
 
@@ -606,9 +606,9 @@ The roadmap holds the ordered route only. Each experiment's theory, hypothesis, 
 | 27 | Backpropagation and Gradients | `15_backpropagation_gradients` | COMPLETE | gradients per parameter |
 | 28 | Optimizer Update | `16_optimizer_update` | COMPLETE | `optimizer.step()` changes parameters |
 | 29 | Language-Model Training Loop | `17_training_loop` | COMPLETE | repeated training; a tiny trained LM |
-| 30 | Autoregressive Generation and Sampling | _(not created yet)_ | **NEXT — current target** | training vs inference |
+| 30 | Autoregressive Generation and Sampling | `18_autoregressive_generation_sampling` | COMPLETE | generation loop, greedy vs sampling |
 
-### Experiment 30 — Autoregressive Generation and Sampling (current target)
+### Experiment 30 — Autoregressive Generation and Sampling (complete)
 
 Use the trained causal language model to generate one token at a time:
 
@@ -633,7 +633,7 @@ Connect the studied components in a small controlled GPT-like exercise in PyTorc
 
 **Status:** PLANNED
 
-**Track:** A — Core AI Engineering (bridge to the applied track). Topic directory: `topics/05_local_models_inference/`. Absorbs the former Phases 06 (Ollama), 08 (llama.cpp / GGUF), 09 (hardware / quantization) and 10 (benchmarking), grouped as the blocks below.
+**Track:** A — Core AI Engineering (bridge to the applied track). **Next learning phase.** Topic directory: `topics/05_local_models_inference/`. Absorbs the former Phases 06 (Ollama), 08 (llama.cpp / GGUF), 09 (hardware / quantization) and 10 (benchmarking), grouped as the blocks below.
 
 ## Concepts
 

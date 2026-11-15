@@ -795,22 +795,24 @@
       "id": "llm.generation",
       "name": "Autoregressive generation and sampling",
       "area": "llm",
-      "description": "Greedy decoding, temperature and sampling. Roadmap Experiment 30 (NEXT); no exercise exists yet.",
+      "description": "Autoregressive generation, greedy decoding and sampling (Experiment 30); temperature, top-k and top-p remain future concept studies.",
       "prerequisites": [
         "llm.training_loop"
       ],
       "related": [],
       "resources": [
         {
-          "title": "Roadmap — Experiment 30 (plan, not theory)",
-          "path": "ROADMAP.md"
+          "title": "Experiment 30 — README",
+          "path": "topics/04_llm_engineering/18_autoregressive_generation_sampling/README.md"
         }
       ],
-      "exercises": [],
-      "planned": true,
+      "exercises": [
+        "ex-llm-18_autoregressive_generation_sampling"
+      ],
+      "planned": false,
       "track": "core",
-      "content_status": "partial",
-      "content_path": "docs/model-runtime-application.md"
+      "content_path": "topics/04_llm_engineering/18_autoregressive_generation_sampling/README.md",
+      "content_status": "available"
     },
     {
       "id": "local.inference",
@@ -2268,15 +2270,23 @@
       "path": "topics/04_llm_engineering/17_training_loop",
       "entrypoint": "topics/04_llm_engineering/17_training_loop/main.py",
       "readme": "topics/04_llm_engineering/17_training_loop/README.md"
+    },
+    {
+      "id": "ex-llm-18_autoregressive_generation_sampling",
+      "title": "Experiment 30 — Autoregressive Generation and Sampling",
+      "area": "llm",
+      "path": "topics/04_llm_engineering/18_autoregressive_generation_sampling",
+      "entrypoint": "topics/04_llm_engineering/18_autoregressive_generation_sampling/main.py",
+      "readme": "topics/04_llm_engineering/18_autoregressive_generation_sampling/README.md"
     }
   ],
-  "default_target": "llm.generation",
-  "default_target_source": "ROADMAP.md: Experiment 30 — Autoregressive Generation and Sampling is NEXT. Used only until a target is stored in the personal database.",
-  "default_target_label": "Experiment 30 — Autoregressive Generation and Sampling",
+  "default_target": "local.inference",
+  "default_target_source": "ROADMAP.md: Phase 05 — Local Models and Inference is the next learning phase; local.inference is its first concept. Used only until a target is stored in the personal database.",
+  "default_target_label": "Phase 05 — Local model inference",
   "completed_through": {
-    "node": "llm.training_loop",
-    "label": "Experiment 29 — Language-Model Training Loop",
-    "source": "ROADMAP.md (Experiments 13–29 COMPLETE). Nodes with exercise folders count as covered in the lab; this is not mastery."
+    "node": "llm.generation",
+    "label": "Experiment 30 — Autoregressive Generation and Sampling",
+    "source": "ROADMAP.md (Experiments 13–30 COMPLETE). Nodes with exercise folders count as covered in the lab; this is not mastery."
   },
   "tracks": [
     {

@@ -15,7 +15,7 @@ The objective is to understand how AI systems work internally and how their comp
 
 **What this teaches:** how modern AI systems work (Core AI Engineering) and how to apply them to real business processes (Applied AI Automation & Agentic Systems), through small experiments with evidence. **Professional direction:** AI Automation & Agentic Systems Engineer, on strong Core AI foundations.
 
-**Where the learner is:** Phase 04 (LLM Engineering) is in progress. Experiment 29 (training loop) is complete; **Experiment 30 — Autoregressive Generation and Sampling is next**, then Phase 05 (Local Models & Inference). Nothing beyond Phase 04 has started.
+**Where the learner is:** Phase 04 (LLM Engineering) experiments 13–30 are complete, including **Experiment 30 — Autoregressive Generation and Sampling**. **Phase 05 (Local Models & Inference) is next.** Nothing beyond Phase 04 has started.
 
 | Phases | Domain | Track | Status |
 |---|---|---|---|
@@ -202,7 +202,7 @@ It is not the repository directory structure.
 
 ## Current Learning Position
 
-**Phase 04 is IN PROGRESS. Experiment 29 — Language-Model Training Loop is COMPLETE; Experiment 30 — Autoregressive Generation and Sampling remains NEXT.** The [last completed experiment](topics/04_llm_engineering/17_training_loop/README.md) documents optimization and memorization of a tiny sequence, not general language understanding.
+**Phase 04 experiments 13–30 are COMPLETE; Phase 05 is next.** The [last completed experiment](topics/04_llm_engineering/18_autoregressive_generation_sampling/README.md) shows greedy and sampled generation from a model that memorized a tiny sequence, not general language understanding.
 
 The current main path is:
 
@@ -395,7 +395,7 @@ Implemented so far:
 
 These experiments progressively build the internal representation pipeline of an autoregressive Transformer.
 
-The next experiment is **Experiment 30 — Autoregressive Generation and Sampling (NEXT)**. It has no completed result or implementation directory yet. See the [LLM topic map and progress](topics/04_llm_engineering/README.md).
+The latest experiment is **Experiment 30 — Autoregressive Generation and Sampling (COMPLETE)**; the next learning phase is Phase 05. See the [LLM topic map and progress](topics/04_llm_engineering/README.md).
 
 ---
 
