@@ -38,3 +38,7 @@ models/
 
 # Temporary benchmark output
 *.tmp
+
+# Private credential files; keep only the handling instructions versioned.
+/learning/certificates/**
+!/learning/certificates/README.md

@@ -45,6 +45,10 @@ Links: [ROADMAP](ROADMAP.md) · [AI Engineering Map](docs/ai-engineering-map.md#
 
 **Open the Learning Cockpit** (local, loopback only, no accounts): `python tools/learning_cockpit/app.py` and visit `http://127.0.0.1:8765/`. It shows the same 17 phases as an interactive atlas: phase → concept → theory → experiment → your own evidence. See the [Cockpit README](tools/learning_cockpit/README.md).
 
+### External Learning
+
+Track selected external courses, recommended timing, manual progress and credentials in [External Courses and Certifications](learning/COURSES.md). Courses run in parallel with the roadmap; course completion and personal concept mastery are independent. See the [tracking workflow](learning/README.md).
+
 ## AI Engineering Universe
 
 This compact map shows major relationships; it is not a checklist of fields to master in sequence. Evaluation, safety and data quality apply across all branches.

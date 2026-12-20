@@ -3116,6 +3116,24 @@
       "title": "Learning Cockpit",
       "path": "tools/learning_cockpit/README.md",
       "role": "How the atlas and progress tracker work."
+    },
+    {
+      "id": "external-learning",
+      "title": "External Courses and Certifications",
+      "path": "learning/COURSES.md",
+      "role": "Manual external course progress and credential tracking, separate from concept mastery."
+    },
+    {
+      "id": "external-learning-workflow",
+      "title": "External learning workflow",
+      "path": "learning/README.md",
+      "role": "Manual course-tracking workflow and sources of truth; no progress synchronization."
+    },
+    {
+      "id": "credential-handling",
+      "title": "Certificate and badge handling",
+      "path": "learning/certificates/README.md",
+      "role": "Private local credential handling instructions; never a registry of earned credentials."
     }
   ],
   "capabilities": [
