@@ -27,6 +27,10 @@ Everything applied (automation, RAG, agents) sits on this boundary. A parseable 
 - Timeouts, retry / backoff, rate limits
 - Context management and token budgeting
 - **Prompt engineering as engineering:** prompt contracts, instruction hierarchy, structured prompts, templates, few-shot examples, typed inputs / outputs, prompt versioning, failure-mode analysis, golden evaluation datasets, regression testing, A/B comparisons, model-specific behavior and migration, prompt-injection resistance, context-budget awareness
+- **Reasoning-oriented prompting as techniques with limits:** task decomposition, prompt chaining, chain-of-thought, tree of thoughts, self-critique; prefer explicit plans, verifiable artifacts and tests over reasoning transcripts, and compare against zero-shot
+- **Context engineering:** relevance, separating instructions from data, long-context compaction, tool-result management, contamination, freshness, sensitive data (continues in Phase 10)
+- **Prompting vs structured output vs tool use vs MCP:** distinct ideas; tool use adds errors, timeouts, retries, idempotency, permissions and side effects
+- **Efficiency:** token budgets, latency, model selection, prompt-caching concepts, cost-performance
 
 ## Prompt workflow
 
@@ -45,6 +49,8 @@ Ideas only; no experiment directory or code exists yet. Larger experiments follo
 - Streaming client
 - First controlled tool call
 - Prompt-version regression run: define behavior → prompt → eval cases → observe → classify failures → change → rerun → version
+
+Planned learning outcome (not an experiment yet): compare zero-shot, few-shot, structured-prompt and task-decomposition strategies on one task and evaluation dataset, judging correctness and consistency.
 
 Every applied experiment states its problem, baseline, success metric, what changed, evidence of improvement, remaining failure modes and the simplest architecture that works.
 

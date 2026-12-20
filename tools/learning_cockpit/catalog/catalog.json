@@ -882,7 +882,7 @@
       "name": "Structured outputs",
       "area": "iface",
       "track": "bridge",
-      "description": "JSON Schema and validated responses; handling malformed ones (Phase 06); no material yet.",
+      "description": "Constrain response format with JSON Schema; validate with Pydantic; handle malformed, truncated or schema-valid-but-wrong output. A format constraint is not a correctness guarantee and not tool execution (Phase 06); no material yet.",
       "prerequisites": [
         "iface.python_local_llm"
       ],
@@ -897,7 +897,7 @@
       "name": "Timeouts, retries & errors at the model boundary",
       "area": "iface",
       "track": "bridge",
-      "description": "Bounded retries, timeouts and failure handling for model calls (Phase 06); no material yet.",
+      "description": "Bounded retries, timeouts, backoff and failure handling for model calls; token, latency and cost trade-offs, model selection and prompt-caching concepts (Phase 06); no material yet.",
       "prerequisites": [
         "iface.python_local_llm"
       ],
@@ -912,7 +912,7 @@
       "name": "Tool calling foundations",
       "area": "iface",
       "track": "bridge",
-      "description": "A model requests a structured call; the host validates, authorizes and executes it (Phase 06); no material yet.",
+      "description": "A model requests a structured call; the host validates arguments, authorizes, executes and returns the result. Covers tool errors, timeouts, retries, idempotency and side effects; distinct from plain prompting, structured output and MCP (Phase 06); no material yet.",
       "prerequisites": [
         "iface.structured_outputs"
       ],
@@ -1186,7 +1186,7 @@
       "name": "State, memory & context engineering",
       "area": "agents",
       "track": "applied",
-      "description": "Agent state, short- and long-term memory, context engineering, context compression and long-context strategies (Phase 10); no material yet.",
+      "description": "Context engineering beyond prompting: select relevant information, separate instructions from data, working vs persistent memory, compaction, tool-result management, context contamination, freshness and sensitive-data exposure; more context is not better context (Phases 06 and 10); no material yet.",
       "prerequisites": [
         "agent.loop"
       ],
@@ -1217,7 +1217,7 @@
       "name": "Minimal coding-agent experiment",
       "area": "agents",
       "track": "applied",
-      "description": "Tiny controlled repository with read_file, write_file and run_tests (Phase 10).",
+      "description": "Tiny controlled repository with read_file, write_file and run_tests; the same loop is the mechanism behind AI coding assistants (Phase 10).",
       "prerequisites": [
         "agent.permissions"
       ],
@@ -1232,7 +1232,7 @@
       "name": "Agent evaluation",
       "area": "agents",
       "track": "applied",
-      "description": "Task success, trajectory / tool-use evaluation, cost and time against a single-agent or deterministic baseline (Phase 10); no material yet.",
+      "description": "Task success, trajectory and tool-call correctness, cost, time and resource use against a single-agent or deterministic baseline; LLM-as-judge limitations; human evaluation (Phase 10); no material yet.",
       "prerequisites": [
         "agent.permissions",
         "agent.state_memory"
@@ -1481,7 +1481,7 @@
       "name": "Evaluation: baseline, success & failure modes",
       "area": "cross",
       "track": "cross-cutting",
-      "description": "Baseline, success criteria, generalization, AI vs deterministic logic, model-failure behavior.",
+      "description": "Baseline, success criteria, generalization, AI vs deterministic logic, model-failure behavior; how to show an LLM application works and that a change improved it (golden sets, hallucination / grounding checks, human review, reproducible model comparison).",
       "prerequisites": [
         "xc.problem_framing"
       ],
@@ -1582,7 +1582,7 @@
       "name": "Prompt contracts & instruction hierarchy",
       "area": "iface",
       "track": "bridge",
-      "description": "Prompts as engineering artifacts: contracts, system / developer / user hierarchy, templates, few-shot, typed I/O, injection resistance, context budget (Phase 06).",
+      "description": "Prompts as engineering artifacts: task definition, constraints, success criteria, system / developer / user hierarchy, templates, zero- vs few-shot and counterexamples, typed I/O, injection resistance, context budget. Reasoning-oriented techniques (decomposition, chain-of-thought, tree of thoughts, self-critique, prompt chaining) are compared as techniques with limits, preferring explicit plans, verifiable artifacts and tests over reasoning transcripts (Phase 06).",
       "prerequisites": [
         "iface.python_local_llm"
       ],
@@ -1597,7 +1597,7 @@
       "name": "Prompt evaluation & versioning",
       "area": "iface",
       "track": "bridge",
-      "description": "Golden datasets, failure-mode analysis, regression tests, A/B comparisons, prompt versioning and migration between models (Phase 06).",
+      "description": "Golden datasets, expected vs actual outputs, task-specific and exact-match metrics, structured-output and tool-call correctness, failure-mode analysis, regression tests, A/B comparisons (zero-shot vs few-shot vs decomposition), robustness across inputs, reproducibility, prompt versioning and migration between models; local models or deterministic fixtures (Phase 06).",
       "prerequisites": [
         "iface.prompt_contracts",
         "iface.structured_outputs",
@@ -1844,7 +1844,7 @@
       "name": "Framework comparison lens",
       "area": "frameworks",
       "track": "applied",
-      "description": "Compare PydanticAI, LlamaIndex, OpenAI Agents SDK and CrewAI by abstraction, state, tool execution, recovery and observability (Phase 12).",
+      "description": "Compare PydanticAI, LlamaIndex, OpenAI Agents SDK, CrewAI, AutoGen and Semantic Kernel by abstraction, state, tool execution, recovery and observability; never re-implement one agent in every framework (Phase 12).",
       "prerequisites": [
         "fw.langgraph"
       ],
@@ -1921,7 +1921,7 @@
       "name": "CI/CD, evaluation pipelines & observability",
       "area": "production",
       "track": "core",
-      "description": "Git / PR discipline, CI/CD, model / prompt / dataset versioning, evaluation pipelines, rollback, tracing and OpenTelemetry concepts; Foundry mapping (Phase 17).",
+      "description": "Git / PR discipline, CI/CD, model / prompt / dataset versioning, evaluation pipelines, rollback, tracing and OpenTelemetry concepts; reviewing AI-assisted changes in PRs and CI; Foundry mapping (Phase 17).",
       "prerequisites": [
         "later.production",
         "iface.prompt_evaluation"
@@ -1993,6 +1993,26 @@
       "related": [
         "later.cloud_azure",
         "auto.rules_vs_ai"
+      ],
+      "resources": [],
+      "exercises": [],
+      "planned": true,
+      "content_status": "planned"
+    },
+    {
+      "id": "xc.ai_assisted_development",
+      "name": "AI-assisted software development",
+      "area": "cross",
+      "track": "cross-cutting",
+      "description": "Using AI coding assistants across the software lifecycle while the engineer owns architecture, correctness, tests, security and delivery: requirements and acceptance criteria, task decomposition, agent context (AGENTS.md / CLAUDE.md), small reviewable changes, test-quality review, hallucinated APIs and dependencies, permissions, secrets, git safety, and comparing AI-assisted with manual work on correctness, maintainability and cost. Mapped to Phases 10 and 17; no material yet.",
+      "prerequisites": [
+        "xc.delivery_outcomes"
+      ],
+      "related": [
+        "agent.coding_agent",
+        "agent.permissions",
+        "xc.ai_threat_modeling",
+        "later.llmops"
       ],
       "resources": [],
       "exercises": [],
@@ -2712,7 +2732,7 @@
         "rag.pipeline",
         "fw.comparison"
       ],
-      "purpose": "RAG / workflow framework to compare after the from-scratch RAG."
+      "purpose": "Knowledge-system / RAG framework to compare after the from-scratch RAG; not required for agent-loop understanding."
     },
     {
       "id": "mcp",
@@ -2776,7 +2796,7 @@
       "nodes": [
         "fw.microsoft_agent_framework"
       ],
-      "purpose": "Historical / ecosystem awareness only."
+      "purpose": "AutoGen (multi-agent conversations) and Semantic Kernel (enterprise SDK) vocabulary; ecosystem awareness, with Microsoft Agent Framework as the hands-on successor."
     },
     {
       "id": "pydantic-ai",
@@ -2803,7 +2823,7 @@
       "nodes": [
         "fw.comparison"
       ],
-      "purpose": "Role-based multi-agent framework; awareness unless evidence justifies more."
+      "purpose": "Role-based multi-agent framework; compare against a single-agent baseline, awareness unless evidence justifies more."
     },
     {
       "id": "fastapi",
@@ -3054,6 +3074,16 @@
         "dl.binary_classifier"
       ],
       "purpose": "Ecosystem awareness only; PyTorch remains the primary deep-learning framework and no TensorFlow practice or installation is required."
+    },
+    {
+      "id": "ai-coding-assistants",
+      "name": "AI coding assistants (GitHub Copilot, Claude Code, Codex-style agents)",
+      "tier": "compare",
+      "nodes": [
+        "xc.ai_assisted_development",
+        "agent.coding_agent"
+      ],
+      "purpose": "Development tools, not models, frameworks or evidence of AI Engineering skill; used within existing subscriptions, compared on correctness, review effort and risk, never required or paid for."
     }
   ],
   "documents": [
@@ -3194,6 +3224,16 @@
       ]
     },
     {
+      "id": "context_engineering",
+      "name": "Context engineering",
+      "nodes": [
+        "iface.prompt_contracts",
+        "agent.state_memory",
+        "rag.security",
+        "xc.ai_threat_modeling"
+      ]
+    },
+    {
       "id": "incremental_delivery",
       "name": "Incremental delivery",
       "nodes": [
@@ -3311,6 +3351,17 @@
         "rag.security",
         "mcp.security",
         "agent.permissions"
+      ]
+    },
+    {
+      "id": "ai_forward_development",
+      "name": "AI-forward software development",
+      "nodes": [
+        "xc.ai_assisted_development",
+        "agent.coding_agent",
+        "agent.permissions",
+        "xc.delivery_outcomes",
+        "later.llmops"
       ]
     },
     {

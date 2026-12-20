@@ -20,6 +20,8 @@ Production is where Core AI and Applied automation converge. Reliability is a me
 
 - Git, branching, PR discipline, CI / CD, GitHub Actions concepts, automated testing
 - Evaluation pipelines and regression suites
+- LLM application evaluation: golden datasets, expected vs actual, structured-output and tool-call correctness, grounding / hallucination checks, LLM-as-judge limits, latency and resource use, reproducible model comparison with local models or fixtures
+- AI-assisted delivery: reviewing AI-generated changes, CI as a check on misleading test claims, dependency / secret safety, rollback
 - Model, prompt and dataset versioning; configuration management
 - Rollback, canary and feature-flag concepts
 - Observability: logging, tracing of LLM / tool / agent steps, metrics, latency, token and cost tracking, drift and feedback loops, OpenTelemetry concepts
@@ -32,6 +34,7 @@ Production is where Core AI and Applied automation converge. Reliability is a me
 Ideas only; no experiment directory or code exists yet. Larger experiments follow the Lab-wide incremental-delivery rule (milestone → acceptance criterion → implementation → tests → evidence).
 
 - Evaluation pipeline run in CI
+- LLM evaluation benchmark (planned outcome): test inputs, expected behavior, recorded outcomes, error analysis and regression checks
 - Trace an agent run end to end
 - Prompt rollback exercise
 - Cost and latency report

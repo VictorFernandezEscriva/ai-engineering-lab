@@ -30,6 +30,8 @@ Frameworks are only understandable once the loop, its state and its failure mode
 - Patterns: single agent + tools, router, supervisor, handoff, planner / executor, parallel fan-out / fan-in, subagents, specialized agents
 - Integrations: files, REST APIs, SQL / database, search / retrieval, business systems
 - Agent skills: reusable instructions, tool bundles, progressive context loading (later concept)
+- AI-assisted software development (AI-forward, cross-cutting): requirements and acceptance criteria, agent context files (AGENTS.md / CLAUDE.md), small reviewable changes, test-quality review, hallucinated APIs / dependencies, command permissions, secrets, git safety; the engineer owns architecture, correctness, tests, security and delivery
+- Context engineering: relevance, compaction, working vs persistent memory, tool-result management, contamination, freshness and privacy; more context is not always better
 
 Early experiments never get unrestricted shell or system access.
 
@@ -43,6 +45,8 @@ Ideas only; no experiment directory or code exists yet. Larger experiments follo
 - Checkpoint and resume
 - Pattern comparison against a single-agent baseline
 - Minimal Coding-Agent Experiment
+- Tool-using local assistant (planned outcome): receive a task, select a permitted tool, execute it, handle tool errors, produce a verified response
+- AI-forward engineering workflow (planned outcome): document one bounded software change: requirement, design decisions, agent assistance, human corrections, tests, security considerations, final result
 - Agent evaluation
 
 Every applied experiment states its problem, baseline, success metric, what changed, evidence of improvement, remaining failure modes and the simplest architecture that works.

@@ -4,6 +4,17 @@ Reference for curriculum enrichment of Phases 05–17 and planned supplementary 
 
 Target roles: AI Engineer, LLM Engineer, RAG Engineer, AI Agent Engineer, AI Automation Engineer, AI Solutions Engineer, Cloud AI Engineer, AI Solutions Architect. Main direction: **AI Automation & Agentic Systems Engineer** with strong Core AI foundations.
 
+## Two complementary directions
+
+| Direction | Meaning | Evidence that counts |
+|---|---|---|
+| **AI Engineer** | Builds and operates AI-enabled systems: models, prompts and context, RAG, tools, agents, evaluation, backend integration, reliability, security, observability. | Verified experiments with baselines, evaluation results and documented failure modes. |
+| **AI-Forward Developer** | Uses AI assistants and agents across the software lifecycle (requirements, design, implementation, tests, review, debugging, documentation, security review, delivery) and **remains responsible for architecture, correctness, tests, security and delivery**. | Bounded real changes documented with requirement, design decisions, AI assistance, human corrections, tests and security review. |
+
+They overlap in agent context, tool permissions, evaluation, security and delivery discipline. They are not the same: using a coding assistant does not by itself make anyone experienced in AI Engineering, and building AI systems does not guarantee disciplined AI-assisted development. The aim is engineering judgment, not dependence on a particular assistant. Both are curriculum targets; no capability is claimed until evidenced.
+
+Mapping is lightweight and cross-cutting: catalog node `xc.ai_assisted_development` and capability `ai_forward_development` (Phases 10 and 17), plus capability `context_engineering` (Phases 06 and 10). No track, phase or role entry was added.
+
 ## Technology tiers
 
 | Tier | Meaning | Cockpit representation |
@@ -32,6 +43,19 @@ The machine-readable registry is `technologies` in `tools/learning_cockpit/catal
 | 15 | FastAPI, Pydantic, PostgreSQL, Apache Airflow (future local DAG) | Redis, RabbitMQ, Kafka (concepts) | Service Bus, Event Grid |
 | 16 | Docker, Docker Compose | Kubernetes fundamentals, Helm (awareness) | AKS, Container Apps |
 | 17 | Git, GitHub Actions (concepts), MLflow (local classical-ML tracking first); Airflow reference from 15 | OpenTelemetry (concepts) | Azure Monitor, Application Insights, Entra ID, Key Vault |
+
+## Technology categories
+
+Keep these distinct; awareness of a name is not practical mastery, and nothing here requires a paid API.
+
+| Category | Examples | Notes |
+|---|---|---|
+| Models and model families | GPT, Claude, Gemini, Llama | Not catalog technologies. Local open-weight models (e.g. Llama via Ollama / llama.cpp) are used hands-on; hosted families are compared conceptually (prompt migration, Phase 06). |
+| Protocols and standards | MCP, A2A, OpenAPI, JSON Schema | Phase 11 and 06. MCP is a protocol, not a framework. |
+| Libraries and frameworks | LangChain, LangGraph, LlamaIndex, Semantic Kernel, AutoGen, CrewAI | Phase 12. Priority: LangGraph hands-on, LangChain hands-on, LlamaIndex / CrewAI / AutoGen / Semantic Kernel compare or awareness. |
+| Development assistants | GitHub Copilot, Claude Code, Codex-style agents | Registered once as `ai-coding-assistants` (compare); used within existing subscriptions. |
+| Architectural patterns | RAG, function calling, tool use, agents | Concepts with catalog nodes, not products. RAG is a pattern, not a model. |
+
 
 ## Applied ML and Model Selection
 

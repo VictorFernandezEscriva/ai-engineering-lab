@@ -159,6 +159,8 @@ Real AI-agent job descriptions repeat the same capabilities. They are **targets*
 | Agent orchestration | 10 patterns · 12 LangGraph, Microsoft Agent Framework, n8n |
 | Third-party API integration | 07 REST / OpenAPI / OAuth, pagination, rate limits, idempotency |
 | Prompt engineering as product work | 06 prompt contracts, evaluation sets, versioning · 17 regression |
+| Context engineering | 06 context budgets and separation of instructions from data · 10 state, memory, compaction · 09 retrieval of project knowledge |
+| AI-assisted software development (AI-forward) | 10 coding-agent mechanics, permissions, review · 17 PR / CI / rollback · evidence is a documented bounded change |
 | Incremental delivery | Lab-wide rule (see below) · 17 Git / PR discipline |
 | Testing and evaluation | 06 golden sets · 08–09 retrieval / RAG evaluation · 10 agent evaluation · 17 pipelines |
 | Backend engineering | 15 FastAPI, Pydantic, async, PostgreSQL, queues |
@@ -758,6 +760,25 @@ version the improvement
 
 **DSPy** (declarative LM programs; metric-driven prompt / program optimization) is a *later* technology, studied after manual prompt-engineering fundamentals and an evaluation set exist (see Phase 14 for how it differs from fine-tuning). It is not required before the manual workflow above.
 
+## Reasoning-oriented prompting, context and tool use
+
+Techniques with limits, not universal improvements. Compare each against a plain zero-shot baseline on the same evaluation set; keep it only if correctness or consistency measurably improves.
+
+- **Instruction design:** task definition, constraints, success criteria, input / output specification, examples and counterexamples, zero-shot vs few-shot, structured prompts, templates, versioning.
+- **Reasoning-oriented prompting:** task decomposition and prompt chaining; chain-of-thought and tree of thoughts as ways to prompt step-by-step or alternative-exploring work; self-critique and verification passes. Verbose reasoning does not always improve accuracy, and a rationale shown to a user is not a model's private internal reasoning. Prefer explicit plans, verifiable intermediate artifacts, tests and structured decisions over reasoning transcripts.
+- **Reliability:** prompt injection, instruction hierarchy, untrusted retrieved content, output validation, hallucination mitigation, robustness across inputs, prompt regression testing.
+- **Efficiency:** context-window and token budgeting, latency, model selection, prompt-caching concepts, cost-performance trade-offs (see Phase 05 context / KV cache).
+- **Context engineering** is broader than prompting: choose relevant information, separate instructions from task data, manage long contexts (summarize, compact), use repository context files, retrieve project knowledge, distinguish working from persistent memory, manage tool results, and watch for contamination, stale information and sensitive-data exposure. More context is not always better. Taken further in Phase 10 (state and memory).
+
+```text
+Prompting          → asks a model to produce information
+Structured output  → constrains the format of the response
+Function / tool use → the model requests execution of a defined tool; the host executes it
+MCP                → standardizes interoperability with external tools and context (Phase 11)
+```
+
+These are not interchangeable. Tool use also needs handling of tool results and errors, timeouts, retries, idempotency, permissions and side effects (Phases 06, 07 and 10).
+
 ## Enterprise comparison (conceptual)
 
 Compare one request shape across: a local Ollama endpoint, an OpenAI-style API, **Azure OpenAI** and **Microsoft Foundry** model endpoints — authentication, deployments / versions, streaming, structured outputs, tool calling, tokens / context, rate limits and retries. ZERO EXTRA COST: hosted endpoints are studied architecturally from documentation unless the learner explicitly authorizes paid use.
@@ -765,6 +786,8 @@ Compare one request shape across: a local Ollama endpoint, an OpenAI-style API, 
 ## Practical Work
 
 Small educational experiments (none created yet): local chat client, structured-output extractor with a golden evaluation set, streaming client, first controlled tool call, prompt-version regression run.
+
+**Planned learning outcome (no experiment created):** a prompt-strategy comparison on one task and one dataset (zero-shot, few-shot, structured prompt, task decomposition) measuring correctness and consistency with a local model or deterministic fixtures.
 
 ```text
 model requests action
@@ -951,6 +974,21 @@ The Python host represents and validates each tool request, enforces permissions
 
 The learning question is how tool calling becomes iterative tool use: request → host execution → result → next action. Record a successful toy task, a denied action and a failed / retried action, including termination behavior. A larger coding-agent product is not a lab experiment. No source code, toy workspace or directory is created by this documentation.
 
+### AI-assisted software development (AI-forward, cross-cutting)
+
+A second professional direction beside AI Engineer, not another track or phase: use AI assistants across the software lifecycle while the engineer stays responsible for architecture, correctness, testing, security and delivery. It is not "writing prompts" or accepting generated code. The Minimal Coding-Agent Experiment shows the mechanism behind such assistants; the learning is the judgment around them.
+
+- **Requirements and planning:** problem → verifiable requirements and acceptance criteria; task decomposition; risks and dependencies; deciding when AI help is appropriate.
+- **Agent context:** repository instructions (AGENTS.md / CLAUDE.md where applicable), selecting relevant files, architecture notes, minimal context, least-privilege tool permissions.
+- **Implementation:** small reviewable changes, incremental work within the existing architecture, no unnecessary rewrites, understanding rather than blindly accepting output.
+- **Testing:** unit, integration, regression and failure-case tests; reviewing test quality; detecting fabricated or misleading test reports.
+- **Security:** dependency and untrusted-package risk, hallucinated APIs or dependencies, secrets, prompt injection through repositories and tool output, command-execution permissions, destructive operations, privacy, git-history safety.
+- **Delivery:** meaningful commits, PR review, CI / CD, documentation, reproducible builds, monitoring, rollback (continued in Phase 17).
+- **Evaluation:** compare AI-assisted and manual work on correctness, maintainability and resource use, not only speed; recognize insufficient model context.
+
+**Planned learning outcome (no experiment created):** take one bounded software change and document the requirement, design decisions, agent assistance, human corrections, tests, security considerations and final result. Experience is claimed only with such evidence.
+
+
 **Resources:** Hugging Face Agents Course — consume after structured outputs, tool calling and the minimal agent loop. See the [Agentic AI field map](docs/ai-engineering-map.md#agentic-ai).
 
 ---
@@ -1012,6 +1050,8 @@ workflow fundamentals   → n8n
 Microsoft Agent Framework is included because of the learner's Enterprise / Azure direction. It is the modern Microsoft successor to ideas from **AutoGen** and **Semantic Kernel**; those legacy frameworks are *historical / ecosystem awareness* only unless a job or project needs them.
 
 ## Comparison and awareness
+
+Provisional framework priorities: **LangGraph** is the important hands-on framework; **LangChain** for practical ecosystem familiarity; **LlamaIndex** for knowledge systems; **Semantic Kernel** (enterprise integration), **AutoGen** (multi-agent) and **CrewAI** (role orchestration) as comparison. Understand the agent loop and tool orchestration without a framework first; do not implement the same agent in five frameworks.
 
 PydanticAI · LlamaIndex agents / workflows · OpenAI Agents SDK architecture · CrewAI. Do not try to master every framework. For each, answer:
 
@@ -1158,6 +1198,8 @@ Install and run a prototype on another machine without requiring network access.
 - **Evaluation pipelines:** golden datasets, regression suites, LLM-as-judge limits, human review, agent evaluation,
 - **Observability:** logging, tracing of LLM / tool / agent steps, metrics, latency, token and cost tracking, error budgets, drift and feedback loops, OpenTelemetry concepts,
 - **Safety and governance:** security, privacy, prompt-injection defense, permissions, audit trails, compliance awareness,
+- **AI-assisted delivery:** reviewing AI-generated changes in pull requests, CI as the check on fabricated claims, dependency and secret scanning concepts, reproducible builds, rollback; see Phase 10 AI-assisted software development,
+- **LLM application evaluation:** deterministic test cases, golden datasets, exact-match and task-specific metrics, structured-output and tool-call correctness, retrieval and grounding checks, hallucination assessment, LLM-as-judge limits, latency and resource use, reproducible model comparison, using local models or synthetic fixtures; goal: show that an application works and that a change improved it,
 - product requirements, acceptance criteria, reliability, maintenance, recovery, local / offline deployment, performance, cost awareness,
 - technical communication: decision records, runbooks, README evidence, explaining trade-offs to non-engineers.
 
@@ -1257,6 +1299,10 @@ agent evaluation
 ```
 
 Evaluation is not a final optional step. Every applied automation or agent experiment states its baseline, success criteria, failure modes, generalization test, comparison with deterministic logic, model-failure behavior and the point where a human intervenes. A passing score on the original cases is a baseline, not proof of generalization.
+
+For LLM applications the question is: **how can an engineer demonstrate that the application works and that a change improved it?** Build up deterministic test cases, golden datasets, expected-vs-actual comparison, exact-match and task-specific metrics, structured-output and tool-call correctness, retrieval quality and RAG grounding, hallucination checks, human evaluation, regression tests, latency and resource use, and reproducible model comparison. LLM-as-judge is a limited supplement, not ground truth. Use local models, deterministic fixtures or synthetic data; no paid evaluation APIs.
+
+**Planned learning outcome (no experiment created):** a repeatable benchmark with test inputs, expected behavior, recorded outcomes, error analysis and regression checks. A tool-using local assistant (select a permitted tool, execute, handle errors, verified response) is a related Phase 10 outcome.
 
 ---
 
