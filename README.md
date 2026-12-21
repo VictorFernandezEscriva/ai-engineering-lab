@@ -49,6 +49,10 @@ Links: [ROADMAP](ROADMAP.md) · [AI Engineering Map](docs/ai-engineering-map.md#
 
 Track selected external courses, recommended timing, manual progress and credentials in [External Courses and Certifications](learning/COURSES.md). Courses run in parallel with the roadmap; course completion and personal concept mastery are independent. See the [tracking workflow](learning/README.md).
 
+### Two Professional Directions
+
+The Lab targets **AI Engineer** (builds and operates AI-enabled systems) and **AI-Forward Developer** (uses AI assistants across the software lifecycle while remaining responsible for architecture, correctness, tests, security and delivery). They overlap in context, permissions, evaluation and delivery discipline; neither is claimed without evidence. Advanced prompting (task decomposition, Chain-of-Thought and Tree of Thoughts as techniques with limits), context engineering and AI-assisted development are mapped into Phases 06, 10 and 17, with no new phase. See [Professional Capabilities](docs/professional-capabilities.md).
+
 ## AI Engineering Universe
 
 This compact map shows major relationships; it is not a checklist of fields to master in sequence. Evaluation, safety and data quality apply across all branches.
