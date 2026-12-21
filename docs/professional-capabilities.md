@@ -44,6 +44,11 @@ The machine-readable registry is `technologies` in `tools/learning_cockpit/catal
 | 16 | Docker, Docker Compose | Kubernetes fundamentals, Helm (awareness) | AKS, Container Apps |
 | 17 | Git, GitHub Actions (concepts), MLflow (local classical-ML tracking first); Airflow reference from 15 | OpenTelemetry (concepts) | Azure Monitor, Application Insights, Entra ID, Key Vault |
 
+## Client discovery to delivered solution
+
+An AI professional also has to find the real problem with the client, judge whether AI fits, agree on measurable success, deliver the whole product (data, model or prompt, backend, client, deployment) and keep it running. Capability `client_discovery_to_delivery` links the existing nodes for problem framing, process decomposition, rules vs AI, solution architecture, human approval, security and delivery. The full lifecycle and the AI-specific study points are in the [ROADMAP](../ROADMAP.md#client-discovery-to-delivered-solution). Practice uses fictional or synthetic clients only; nothing here claims client or production experience.
+
+
 ## Technology categories
 
 Keep these distinct; awareness of a name is not practical mastery, and nothing here requires a paid API.

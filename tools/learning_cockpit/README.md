@@ -55,7 +55,7 @@ Three independent things are shown on the map:
 
 | Concept | Where it comes from | Shown as |
 |---|---|---|
-| **Completed through** (Experiment 29) | `completed_through` in the catalog, mirroring `ROADMAP.md`; a node counts as *lab path completed* when it has exercise folders | green bar on the node, green lines between covered nodes, top banner |
+| **Completed through** (Experiment 30) | `completed_through` in the catalog, mirroring `ROADMAP.md`; a node counts as *lab path completed* when it has exercise folders | green bar on the node, green lines between covered nodes, top banner |
 | **Current target** (Phase 05 `local.inference` by default) | SQLite `plan.next_node_id`, else catalog `default_target` | **YOU ARE HERE** marker and glow, top banner |
 | **Mastery** | SQLite `mastery` rows; no row = `pending` | glyph and border style |
 
@@ -83,7 +83,7 @@ The catalog does not hold theory; read the linked files for that. A node existin
 
 | Kind | Where | Versioned |
 |---|---|---|
-| **Curriculum** — areas, knowledge nodes, prerequisites, related topics, resources, the 29 exercise folders | `catalog/catalog.json` | yes |
+| **Curriculum** — areas, knowledge nodes, prerequisites, related topics, resources, the 30 exercise folders | `catalog/catalog.json` | yes |
 | **Personal mastery** — status per node (`pending`, `studying`, `practiced`, `validated`) plus evidence | `data/progress.db` (SQLite) | **no** (`data/` is in `.gitignore`) |
 | **Learning plan** — next step, pending tasks, session log, last activity | same database | **no** |
 

@@ -276,6 +276,10 @@ Process discovery → map the current workflow
 
 Required to build systems a company could trust, applied in every phase: requirements and problem framing, process mapping, API integration, data schemas, validation, reliability, error handling, retries, idempotency, human-in-the-loop, evaluation, observability, privacy, security, cost awareness, build-versus-buy reasoning and local-versus-hosted architecture. Each applied experiment asks: what is the baseline, what is success, which failures exist, how is generalization tested, is AI better than deterministic logic, what happens when the model fails, and when must a human intervene?
 
+**Client discovery to delivered solution** is part of this layer: interviewing to find the real problem, capturing a baseline, checking data and privacy fit, deciding rules vs AI, setting honest expectations about probabilistic output, proving a small version, delivering the whole product and handing it over. See the [ROADMAP](../ROADMAP.md#client-discovery-to-delivered-solution).
+
+**Two professional directions:** AI Engineer (builds and operates AI systems) and AI-Forward Developer (uses AI assistants across the software lifecycle and stays responsible for quality). Context engineering and reasoning-oriented prompting (chain-of-thought, tree of thoughts as techniques with limits) belong to Phases 06 and 10. See [Professional capabilities](professional-capabilities.md).
+
 ## Embeddings and Retrieval
 
 **Two meanings must stay separate:**

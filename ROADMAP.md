@@ -130,6 +130,43 @@ Choose the simplest architecture that solves the problem. An agent is never the 
 | Agent | The sequence of steps cannot be fixed in advance | Unpredictable path, cost and failure modes; needs permissions and evaluation |
 | Multi-agent system | Separable roles that a single agent cannot hold | Coordination overhead; needs a single-agent baseline |
 
+## Client discovery to delivered solution
+
+Building the product is only part of the job. A professional also finds the real problem with the client, decides whether AI is the right answer, agrees on what success means, delivers the whole product and keeps it working. This is a cross-cutting capability taught inside existing phases (07 process discovery, 15-16 backend, client and packaging, 17 delivery and operations); it is not a new phase or track.
+
+```text
+Listen and discover (interviews, observe the real process, pain points, stakeholders)
+↓
+Frame the problem (who, what outcome, current cost / time / error rate = baseline)
+↓
+Check feasibility and fit (data availability, quality, privacy, rules vs AI, build vs buy)
+↓
+Define success and constraints (acceptance criteria, non-functional needs, budget, risk)
+↓
+Propose the simplest adequate solution (options, trade-offs, ADR, what AI will not do)
+↓
+Prove it small (proof of concept on synthetic or approved data, evaluated against the baseline)
+↓
+Build the whole product (data → model / prompt → backend → client → deployment)
+↓
+Validate with the client (demo, acceptance, human-in-the-loop design, training / adoption)
+↓
+Operate and improve (monitoring, drift, incidents, cost, maintenance, handover docs / runbooks)
+```
+
+AI-specific things worth studying at each step:
+
+- **Discovery:** ask about the process before the technology; separate what the client asks for from the underlying problem; capture the baseline (time, volume, error rate, cost) so improvement can be shown later.
+- **Fit and data:** whether the needed data exists, is clean, is permitted to be used, and where personal or confidential data is exposed (GDPR-style awareness, local vs hosted, retention); whether deterministic rules or a workflow already solve it.
+- **Setting expectations:** AI output is probabilistic; explain error rates, failure modes and the human review step in plain language; never promise accuracy before measuring on representative cases.
+- **Scoping and cost:** a proof of concept with acceptance criteria; token, hosting and maintenance cost; licence and vendor lock-in; ZERO EXTRA COST applies to the Lab itself, while real client projects state costs explicitly.
+- **Risk:** hallucination, prompt injection, permissions, bias, compliance, who is accountable for a wrong output; a short risk register.
+- **Product completeness:** requirement → data → model → runtime → backend → client → evaluation → deployment → monitoring, delivered as thin end-to-end slices rather than layers.
+- **Adoption and operations:** user training, feedback loops, change management, versioned prompts / models, rollback, support runbook, ownership after handover.
+- **Communication:** write for the audience (executive summary, user guide, technical decision record); explain trade-offs without jargon; document assumptions and open questions.
+
+Practice with fictional or synthetic clients only; no real client data enters the Lab. **Planned learning outcome (no experiment created):** a client case study from a fictional brief to a delivered small solution, with discovery notes, baseline, success criteria, options and ADR, risk register, proof-of-concept evaluation, client-facing explanation and handover document.
+
 ## Evaluation, security and reliability apply to every phase
 
 Every applied automation or agent experiment should eventually answer:
@@ -173,6 +210,7 @@ Real AI-agent job descriptions repeat the same capabilities. They are **targets*
 | Observability | 17 tracing, metrics, cost · cross-cutting from Phase 06 |
 | MCP | 11 |
 | Technical communication | every experiment README · 17 decision records and runbooks |
+| Client discovery to delivered solution | 07 process discovery, rules vs AI · 15-16 whole-product delivery · 17 operations, handover, decision records; practised with fictional or synthetic clients |
 
 The full map, including the Microsoft / Azure concept mapping, is in [Professional capabilities and technology tiers](docs/professional-capabilities.md).
 

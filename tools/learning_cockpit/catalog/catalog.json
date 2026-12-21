@@ -927,7 +927,7 @@
       "name": "Business-process decomposition",
       "area": "automation",
       "track": "applied",
-      "description": "Map a workflow, separate deterministic from semantic steps and decide whether AI is appropriate (Phase 07).",
+      "description": "Map a workflow with the people who run it, capture the baseline, separate deterministic from semantic steps and decide whether AI is appropriate (Phase 07).",
       "prerequisites": [],
       "related": [],
       "resources": [],
@@ -1462,7 +1462,7 @@
       "name": "Problem framing & build-vs-buy",
       "area": "cross",
       "track": "cross-cutting",
-      "description": "Requirements, process mapping, cost awareness and local-vs-hosted reasoning.",
+      "description": "Client discovery and requirements: find the real problem, capture a baseline, check data and privacy fit, process mapping, cost awareness, build-vs-buy and local-vs-hosted reasoning; set honest expectations about probabilistic output.",
       "prerequisites": [],
       "related": [],
       "resources": [
@@ -1953,7 +1953,7 @@
       "name": "Incremental delivery & outcome tracking",
       "area": "cross",
       "track": "cross-cutting",
-      "description": "Milestone → acceptance criterion → tests → evidence; baseline, metric and failure modes for every applied experiment; technical communication.",
+      "description": "Milestone → acceptance criterion → tests → evidence; baseline, metric and failure modes for every applied experiment; client validation, handover documents and communicating results to non-engineers.",
       "prerequisites": [
         "xc.problem_framing"
       ],
@@ -1986,7 +1986,7 @@
       "name": "Solution architecture & ADRs",
       "area": "cross",
       "track": "cross-cutting",
-      "description": "Requirements and non-functional requirements, architecture / data-flow / deployment diagrams, ADRs, build vs buy, local vs managed, quality-latency-cost-security trade-offs, proof of concept and acceptance criteria.",
+      "description": "Requirements and non-functional requirements, architecture / data-flow / deployment diagrams, ADRs, build vs buy, local vs managed, quality-latency-cost-security trade-offs, proof of concept and acceptance criteria.; options for the client, risk register, whole-product delivery (data to deployment) and handover.",
       "prerequisites": [
         "xc.problem_framing"
       ],
@@ -3354,6 +3354,20 @@
       ]
     },
     {
+      "id": "client_discovery_to_delivery",
+      "name": "Client discovery to delivered solution",
+      "nodes": [
+        "xc.problem_framing",
+        "auto.process_decomposition",
+        "auto.rules_vs_ai",
+        "auto.human_approval",
+        "xc.solution_architecture",
+        "xc.security_privacy",
+        "xc.delivery_outcomes",
+        "later.ops_reliability"
+      ]
+    },
+    {
       "id": "ai_forward_development",
       "name": "AI-forward software development",
       "nodes": [
@@ -3468,7 +3482,8 @@
         "hybrid_systems",
         "tool_integration",
         "event_driven",
-        "orchestration"
+        "orchestration",
+        "client_discovery_to_delivery"
       ],
       "areas": [
         "automation"
@@ -3482,7 +3497,8 @@
         "tool_integration",
         "tech_communication",
         "hybrid_systems",
-        "containers"
+        "containers",
+        "client_discovery_to_delivery"
       ],
       "areas": [
         "automation",
@@ -3514,7 +3530,8 @@
         "ai_security",
         "tech_communication",
         "hybrid_systems",
-        "orchestration"
+        "orchestration",
+        "client_discovery_to_delivery"
       ],
       "areas": [
         "production"

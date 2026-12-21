@@ -36,6 +36,8 @@ Every relevant automation or AI experiment answers: What problem are we solving?
 
 Prompts are engineering artifacts: define expected behavior, write the prompt, build evaluation cases, observe and classify failures, change prompt / context / tools, rerun the evaluations, then version the improvement. Do not tune wording ad hoc.
 
+Treat prompting techniques (few-shot, decomposition, chain-of-thought, tree of thoughts, self-critique) as options to compare against a zero-shot baseline, not automatic improvements. AI assistants used while building the Lab are tools: the learner reviews, tests and understands every change.
+
 Do not create a curriculum node for every product. Concepts and capabilities are nodes; technologies we will practice are registered with a tier (`hands-on`, `compare`, `awareness`, `enterprise-mapping`) in the Cockpit `technologies` registry. See [Professional capabilities and technology tiers](professional-capabilities.md).
 
 ## Experiment numbering

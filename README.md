@@ -53,6 +53,8 @@ Track selected external courses, recommended timing, manual progress and credent
 
 The Lab targets **AI Engineer** (builds and operates AI-enabled systems) and **AI-Forward Developer** (uses AI assistants across the software lifecycle while remaining responsible for architecture, correctness, tests, security and delivery). They overlap in context, permissions, evaluation and delivery discipline; neither is claimed without evidence. Advanced prompting (task decomposition, Chain-of-Thought and Tree of Thoughts as techniques with limits), context engineering and AI-assisted development are mapped into Phases 06, 10 and 17, with no new phase. See [Professional Capabilities](docs/professional-capabilities.md).
 
+The Lab also covers the client-facing side: discovering the real problem, capturing a baseline, judging whether AI fits, setting honest expectations, delivering the whole product and handing it over. See [Client discovery to delivered solution](ROADMAP.md#client-discovery-to-delivered-solution). Practice uses fictional or synthetic clients only.
+
 ## AI Engineering Universe
 
 This compact map shows major relationships; it is not a checklist of fields to master in sequence. Evaluation, safety and data quality apply across all branches.
